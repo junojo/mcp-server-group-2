@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Uber Base Gallery - Button Component</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 40px;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: #f5f5f5;
+    }
+
+    .demo-container {
+      background: white;
+      padding: 40px;
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+      max-width: 800px;
+    }
+
+    h1 {
+      margin-top: 0;
+      color: #000;
+      font-size: 24px;
+      font-weight: 600;
+    }
+
+    .demo-section {
+      margin: 30px 0;
+    }
+
+    .demo-section h2 {
+      font-size: 16px;
+      font-weight: 500;
+      color: #666;
+      margin-bottom: 16px;
+    }
+
+    .button-group {
+      display: flex;
+      gap: 16px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .info {
+      margin-top: 24px;
+      padding: 16px;
+      background: #f0f0f0;
+      border-radius: 4px;
+      font-size: 14px;
+      color: #666;
+    }
+  </style>
+</head>
+<body>
+  <div class="demo-container">
+    <h1>Uber Base Gallery - Button Component</h1>
+    
+    <div class="demo-section">
+      <h2>Default Button</h2>
+      <div class="button-group">
+        <div id="root"></div>
+      </div>
+    </div>
+
+    <div class="info">
+      <strong>Note:</strong> This is a static HTML demo. For a full React implementation, 
+      use the Button component from <code>src/components/Button.jsx</code>.
+    </div>
+  </div>
+
+  <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+  <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+  
+  <script type="text/babel">
+    const { useState } = React;
+
+    function Button({ label = 'Label', onClick, className = '' }) {
+      return (
+        <button 
+          className={`button ${className}`}
+          onClick={onClick}
+          style={{
+            background: '#000000',
+            border: 'none',
+            boxSizing: 'border-box',
+            cursor: 'pointer',
+            display: 'flex',
+            flexDirection: 'column',
+            alignItems: 'center',
+            justifyContent: 'center',
+            padding: '6px 0',
+            borderRadius: '8px',
+            minWidth: '52px',
+            transition: 'opacity 0.2s ease'
+          }}
+          onMouseEnter={(e) => e.target.style.opacity = '0.9'}
+          onMouseLeave={(e) => e.target.style.opacity = '1'}
+          onMouseDown={(e) => e.target.style.opacity = '0.8'}
+          onMouseUp={(e) => e.target.style.opacity = '0.9'}
+        >
+          <div style={{
+            boxSizing: 'border-box',
+            display: 'flex',
+            gap: '8px',
+            alignItems: 'center',
+            justifyContent: 'center',
+            padding: '0 8px',
+            position: 'relative'
+          }}>
+            <span style={{
+              display: 'flex',
+              flexDirection: 'column',
+              fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif',
+              fontWeight: 500,
+              justifyContent: 'center',
+              lineHeight: '16px',
+              fontSize: '12px',
+              textAlign: 'center',
+              color: '#FFFFFF',
+              whiteSpace: 'nowrap'
+            }}>
+              {label}
+            </span>
+          </div>
+        </button>
+      );
+    }
+
+    function App() {
+      const [clickCount, setClickCount] = useState(0);
+
+      return (
+        <>
+          <Button label="Label" onClick={() => setClickCount(count => count + 1)} />
+          {clickCount > 0 && (
+            <span style={{ marginLeft: '16px', fontSize: '14px', color: '#666' }}>
+              Clicked {clickCount} time{clickCount !== 1 ? 's' : ''}
+            </span>
+          )}
+        </>
+      );
+    }
+
+    const root = ReactDOM.createRoot(document.getElementById('root'));
+    root.render(<App />);
+  </script>
+
+  <style>{`
+    button {
+      outline: none;
+    }
+    button:focus {
+      outline: 2px solid #6200ea;
+      outline-offset: 2px;
+    }
+  `}</style>
+</body>
+</html>
+
