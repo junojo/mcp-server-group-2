@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ModalSheet Component Demo - Uber Base Gallery</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: #f5f5f5;
+      padding: 40px 20px;
+      min-height: 100vh;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    h1 {
+      font-size: 32px;
+      font-weight: 700;
+      margin-bottom: 12px;
+      color: #000000;
+    }
+
+    .subtitle {
+      font-size: 16px;
+      color: #666666;
+      margin-bottom: 40px;
+    }
+
+    .demo-section {
+      background: #ffffff;
+      border-radius: 12px;
+      padding: 32px;
+      margin-bottom: 24px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    }
+
+    .demo-section h2 {
+      font-size: 24px;
+      font-weight: 700;
+      margin-bottom: 16px;
+      color: #000000;
+    }
+
+    .demo-section p {
+      font-size: 14px;
+      color: #666666;
+      margin-bottom: 24px;
+      line-height: 1.6;
+    }
+
+    .button-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 16px;
+    }
+
+    .demo-button {
+      background: #000000;
+      color: #ffffff;
+      border: none;
+      border-radius: 8px;
+      padding: 16px 24px;
+      font-size: 16px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: opacity 0.2s ease;
+    }
+
+    .demo-button:hover {
+      opacity: 0.9;
+    }
+
+    .demo-button:active {
+      opacity: 0.8;
+    }
+
+    .demo-button--secondary {
+      background: #e8e8e8;
+      color: #000000;
+    }
+
+    .info-box {
+      background: #f0f7ff;
+      border-left: 4px solid #276ef1;
+      padding: 16px;
+      margin-top: 24px;
+      border-radius: 4px;
+    }
+
+    .info-box h3 {
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 8px;
+      color: #276ef1;
+    }
+
+    .info-box p {
+      font-size: 14px;
+      color: #333333;
+      margin: 0;
+      line-height: 1.6;
+    }
+
+    .code-block {
+      background: #f5f5f5;
+      border: 1px solid #e0e0e0;
+      border-radius: 8px;
+      padding: 16px;
+      margin-top: 16px;
+      overflow-x: auto;
+    }
+
+    .code-block code {
+      font-family: 'Monaco', 'Courier New', monospace;
+      font-size: 13px;
+      color: #000000;
+      line-height: 1.6;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>ModalSheet Component Demo</h1>
+    <p class="subtitle">Interactive demonstrations of the ModalSheet component from Uber Base Gallery</p>
+
+    <!-- Basic Modal -->
+    <div class="demo-section">
+      <h2>1. Basic Modal Sheet</h2>
+      <p>A simple modal sheet with artwork, title, content, and action button.</p>
+      
+      <div class="button-grid">
+        <button class="demo-button" onclick="openModal('basic')">
+          Open Basic Modal
+        </button>
+      </div>
+
+      <div class="info-box">
+        <h3>📝 Features</h3>
+        <p>• Backdrop with click-to-close<br>
+           • Smooth slide-up animation<br>
+           • Escape key to close<br>
+           • Body scroll prevention</p>
+      </div>
+    </div>
+
+    <!-- Custom Content -->
+    <div class="demo-section">
+      <h2>2. Custom Content Modal</h2>
+      <p>Modal with different content and button labels for various use cases.</p>
+      
+      <div class="button-grid">
+        <button class="demo-button" onclick="openModal('welcome')">
+          Welcome Message
+        </button>
+        <button class="demo-button" onclick="openModal('update')">
+          Update Notification
+        </button>
+        <button class="demo-button" onclick="openModal('confirm')">
+          Confirmation Dialog
+        </button>
+      </div>
+    </div>
+
+    <!-- Different Artworks -->
+    <div class="demo-section">
+      <h2>3. Different Artworks</h2>
+      <p>Modal sheets with various artwork styles and content types.</p>
+      
+      <div class="button-grid">
+        <button class="demo-button demo-button--secondary" onclick="openModal('artwork1')">
+          Lifestyle Photo
+        </button>
+        <button class="demo-button demo-button--secondary" onclick="openModal('artwork2')">
+          Abstract Pattern
+        </button>
+        <button class="demo-button demo-button--secondary" onclick="openModal('artwork3')">
+          Illustration
+        </button>
+      </div>
+    </div>
+
+    <!-- Accessibility Demo -->
+    <div class="demo-section">
+      <h2>4. Accessibility Features</h2>
+      <p>Keyboard navigation and screen reader support demonstration.</p>
+      
+      <div class="button-grid">
+        <button class="demo-button" onclick="openModal('accessibility')">
+          Test Accessibility
+        </button>
+      </div>
+
+      <div class="info-box">
+        <h3>♿ Accessibility</h3>
+        <p>• Press Tab to focus the button<br>
+           • Press Escape to close<br>
+           • Click backdrop to close<br>
+           • Screen reader announces dialog</p>
+      </div>
+    </div>
+
+    <!-- Usage Code -->
+    <div class="demo-section">
+      <h2>5. Usage Example</h2>
+      <p>How to implement the ModalSheet component in your React application.</p>
+      
+      <div class="code-block">
+        <code>import ModalSheet from './components/ModalSheet';
+import { useState } from 'react';
+
+function App() {
+  const [isOpen, setIsOpen] = useState(false);
+
+  return (
+    &lt;&gt;
+      &lt;button onClick={() =&gt; setIsOpen(true)}&gt;
+        Open Modal
+      &lt;/button&gt;
+      
+      &lt;ModalSheet
+        isOpen={isOpen}
+        title="Welcome"
+        artworkUrl="/images/artwork.jpg"
+        content="Your content here..."
+        buttonLabel="Done"
+        onButtonClick={() =&gt; setIsOpen(false)}
+        onClose={() =&gt; setIsOpen(false)}
+      /&gt;
+    &lt;/&gt;
+  );
+}</code>
+      </div>
+    </div>
+  </div>
+
+  <!-- React and Component Scripts -->
+  <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+  <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+  <!-- ModalSheet Component Styles -->
+  <link rel="stylesheet" href="src/components/ModalSheet.css">
+
+  <!-- Component and Demo Logic -->
+  <script type="text/babel">
+    const { useState, useEffect } = React;
+
+    // Import ModalSheet component (inline for demo)
+    function ModalSheet({
+      title = 'Title',
+      artworkUrl = '',
+      content = 'Proin ut dui sed metus pharetra hend rerit vel non mi. Nulla ornare faucibus ex, non facilisis nisl. Maecenas aliquet mauris ut tempus',
+      buttonLabel = 'Done',
+      onButtonClick,
+      onClose,
+      isOpen = false,
+      className = ''
+    }) {
+      const handleButtonClick = (e) => {
+        if (onButtonClick) {
+          onButtonClick(e);
+        }
+      };
+
+      const handleBackdropClick = (e) => {
+        if (e.target === e.currentTarget && onClose) {
+          onClose();
+        }
+      };
+
+      const handleKeyDown = (e) => {
+        if (e.key === 'Escape' && onClose) {
+          onClose();
+        }
+      };
+
+      useEffect(() => {
+        if (isOpen) {
+          document.addEventListener('keydown', handleKeyDown);
+          document.body.style.overflow = 'hidden';
+          
+          return () => {
+            document.removeEventListener('keydown', handleKeyDown);
+            document.body.style.overflow = '';
+          };
+        }
+      }, [isOpen]);
+
+      if (!isOpen) {
+        return null;
+      }
+
+      return (
+        <div 
+          className={`modal-sheet-backdrop ${className}`}
+          onClick={handleBackdropClick}
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="modal-sheet-title"
+          data-name="Modal Sheet"
+        >
+          <div 
+            className="modal-sheet"
+            data-name="Modal Sheet / Artwork top"
+            data-node-id="22326:318154"
+          >
+            <div 
+              className="modal-sheet__header"
+              data-name="Sheet header"
+              data-node-id="22326:318167"
+            >
+              <div className="modal-sheet__header-content">
+                <div className="modal-sheet__title-container">
+                  <h2 
+                    id="modal-sheet-title"
+                    className="modal-sheet__title"
+                  >
+                    {title}
+                  </h2>
+                </div>
+              </div>
+              
+              <div 
+                className="modal-sheet__divider"
+                data-name="Section divider"
+                data-node-id="21908:248139"
+                role="separator"
+                aria-hidden="true"
+              />
+            </div>
+
+            {artworkUrl && (
+              <div 
+                className="modal-sheet__artwork"
+                data-name="Lifestyle Photos"
+                data-node-id="20590:221987"
+              >
+                <img 
+                  src={artworkUrl}
+                  alt=""
+                  className="modal-sheet__artwork-image"
+                  loading="lazy"
+                />
+              </div>
+            )}
+
+            <div 
+              className="modal-sheet__content"
+              data-name="Content"
+              data-node-id="22326:318169"
+            >
+              <p className="modal-sheet__content-text">
+                {content}
+              </p>
+            </div>
+
+            <div 
+              className="modal-sheet__button-dock"
+              data-name="Button dock"
+              data-node-id="22326:318171"
+            >
+              <div className="modal-sheet__button-container">
+                <div className="modal-sheet__action">
+                  <button
+                    type="button"
+                    className="modal-sheet__button"
+                    onClick={handleButtonClick}
+                    aria-label={buttonLabel}
+                  >
+                    <div className="modal-sheet__button-label">
+                      {buttonLabel}
+                    </div>
+                  </button>
+                </div>
+              </div>
+
+              <div 
+                className="modal-sheet__home-indicator"
+                data-name="Home Indicator"
+                data-node-id="22118:357638"
+                aria-hidden="true"
+              >
+                <div className="modal-sheet__home-indicator-bg" />
+                <div className="modal-sheet__home-indicator-grabber" />
+              </div>
+            </div>
+          </div>
+        </div>
+      );
+    }
+
+    // Demo App
+    function DemoApp() {
+      const [modalType, setModalType] = useState(null);
+
+      const modals = {
+        basic: {
+          title: 'Title',
+          artworkUrl: 'https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=800&h=400&fit=crop',
+          content: 'Proin ut dui sed metus pharetra hend rerit vel non mi. Nulla ornare faucibus ex, non facilisis nisl. Maecenas aliquet mauris ut tempus',
+          buttonLabel: 'Done'
+        },
+        welcome: {
+          title: 'Welcome!',
+          artworkUrl: 'https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=800&h=400&fit=crop',
+          content: 'We\'re excited to have you here. Get started by exploring all the amazing features we have to offer.',
+          buttonLabel: 'Get Started'
+        },
+        update: {
+          title: 'New Update Available',
+          artworkUrl: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=800&h=400&fit=crop',
+          content: 'Version 2.0 is here with exciting new features and improvements. Update now to get the latest experience.',
+          buttonLabel: 'Update Now'
+        },
+        confirm: {
+          title: 'Confirm Action',
+          artworkUrl: 'https://images.unsplash.com/photo-1557804506-669a67965ba0?w=800&h=400&fit=crop',
+          content: 'Are you sure you want to proceed with this action? This change will be applied immediately.',
+          buttonLabel: 'Confirm'
+        },
+        artwork1: {
+          title: 'Lifestyle Photo',
+          artworkUrl: 'https://images.unsplash.com/photo-1528605248644-14dd04022da1?w=800&h=400&fit=crop',
+          content: 'Beautiful lifestyle photography that captures authentic moments and real experiences.',
+          buttonLabel: 'View More'
+        },
+        artwork2: {
+          title: 'Abstract Pattern',
+          artworkUrl: 'https://images.unsplash.com/photo-1557672172-298e090bd0f1?w=800&h=400&fit=crop',
+          content: 'Modern abstract patterns and geometric designs for a contemporary aesthetic.',
+          buttonLabel: 'Explore'
+        },
+        artwork3: {
+          title: 'Illustration',
+          artworkUrl: 'https://images.unsplash.com/photo-1509343256512-d77a5cb3791b?w=800&h=400&fit=crop',
+          content: 'Custom illustrations that bring your brand story to life with unique visual narratives.',
+          buttonLabel: 'Learn More'
+        },
+        accessibility: {
+          title: 'Accessibility Test',
+          artworkUrl: 'https://images.unsplash.com/photo-1573164713714-d95e436ab8d6?w=800&h=400&fit=crop',
+          content: 'This modal demonstrates full accessibility support. Try using keyboard navigation (Tab to focus, Escape to close) or a screen reader.',
+          buttonLabel: 'Close'
+        }
+      };
+
+      const currentModal = modalType ? modals[modalType] : null;
+
+      const closeModal = () => {
+        setModalType(null);
+      };
+
+      // Expose function to global scope
+      window.openModal = (type) => {
+        setModalType(type);
+      };
+
+      return (
+        <ModalSheet
+          isOpen={!!modalType}
+          title={currentModal?.title}
+          artworkUrl={currentModal?.artworkUrl}
+          content={currentModal?.content}
+          buttonLabel={currentModal?.buttonLabel}
+          onButtonClick={closeModal}
+          onClose={closeModal}
+        />
+      );
+    }
+
+    // Render the app
+    const root = ReactDOM.createRoot(document.getElementById('modal-root') || document.body.appendChild(document.createElement('div')));
+    root.render(<DemoApp />);
+  </script>
+</body>
+</html>
+

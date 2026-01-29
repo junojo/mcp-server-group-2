@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Divider Component - Demo</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 40px;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: #f5f5f5;
+    }
+
+    .demo-container {
+      background: white;
+      padding: 40px;
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    h1 {
+      margin-top: 0;
+      color: #000;
+      font-size: 24px;
+      font-weight: 600;
+    }
+
+    h2 {
+      font-size: 18px;
+      font-weight: 500;
+      color: #333;
+      margin: 30px 0 16px 0;
+    }
+
+    /* Divider Component Styles */
+    .divider {
+      height: 1px;
+      position: relative;
+      width: 100%;
+      max-width: 376px;
+      box-sizing: border-box;
+    }
+
+    .divider-line {
+      background: #e2e2e2;
+      position: absolute;
+      top: 0;
+      bottom: 0;
+    }
+
+    .divider--full .divider-line {
+      left: 0;
+      right: 0;
+    }
+
+    .divider--half .divider-line {
+      left: 57px;
+      right: 0;
+    }
+
+    /* Demo Styles */
+    .section-content {
+      padding: 16px 0;
+      color: #333;
+    }
+
+    .list-item {
+      display: flex;
+      align-items: center;
+      padding: 12px 0;
+    }
+
+    .list-item-avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: #e0e0e0;
+      margin-right: 16px;
+      flex-shrink: 0;
+    }
+
+    .list-item-content {
+      flex: 1;
+    }
+
+    .list-item-title {
+      font-weight: 500;
+      font-size: 16px;
+      color: #000;
+    }
+
+    .list-item-subtitle {
+      font-size: 14px;
+      color: #666;
+      margin-top: 2px;
+    }
+
+    .settings-item {
+      padding: 12px 0;
+    }
+
+    .settings-item-title {
+      font-weight: 500;
+      font-size: 16px;
+      color: #000;
+    }
+
+    .settings-item-description {
+      font-size: 14px;
+      color: #666;
+      margin-top: 4px;
+    }
+
+    .section-header {
+      font-size: 18px;
+      font-weight: 600;
+      margin: 16px 0;
+      color: #000;
+    }
+
+    .info-box {
+      margin-top: 30px;
+      padding: 16px;
+      background: #f0f0f0;
+      border-radius: 8px;
+      font-size: 14px;
+      color: #666;
+    }
+
+    .info-box strong {
+      color: #000;
+    }
+
+    .info-box ul {
+      margin: 8px 0;
+      padding-left: 20px;
+    }
+
+    /* Responsive */
+    @media (max-width: 376px) {
+      .divider {
+        max-width: 100%;
+      }
+      
+      .divider--half .divider-line {
+        left: 15%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="demo-container">
+    <h1>Divider Component - Pure CSS Demo</h1>
+    
+    <h2>1. Full-Width Divider</h2>
+    <p style="color: #666; margin-bottom: 20px;">Use para separar seções principais de conteúdo</p>
+    <div style="max-width: 376px;">
+      <div class="section-content">Section 1: Introduction</div>
+      
+      <div class="divider divider--full" role="separator" aria-orientation="horizontal" data-name="divider-full" data-node-id="10:232">
+        <div class="divider-line" data-node-id="10:234"></div>
+      </div>
+      
+      <div class="section-content">Section 2: Main Content</div>
+      
+      <div class="divider divider--full" role="separator" aria-orientation="horizontal" data-name="divider-full" data-node-id="10:232">
+        <div class="divider-line" data-node-id="10:234"></div>
+      </div>
+      
+      <div class="section-content">Section 3: Conclusion</div>
+    </div>
+
+    <h2>2. Half Divider (List with Avatars)</h2>
+    <p style="color: #666; margin-bottom: 20px;">Use em listas com ícones ou avatares à esquerda</p>
+    <div style="max-width: 376px;">
+      <div class="list-item">
+        <div class="list-item-avatar" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);"></div>
+        <div class="list-item-content">
+          <div class="list-item-title">Alice Johnson</div>
+          <div class="list-item-subtitle">alice@example.com</div>
+        </div>
+      </div>
+      
+      <div class="divider divider--half" role="separator" aria-orientation="horizontal" data-name="divider-half" data-node-id="7:105">
+        <div class="divider-line" data-node-id="7:104"></div>
+      </div>
+      
+      <div class="list-item">
+        <div class="list-item-avatar" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);"></div>
+        <div class="list-item-content">
+          <div class="list-item-title">Bob Smith</div>
+          <div class="list-item-subtitle">bob@example.com</div>
+        </div>
+      </div>
+      
+      <div class="divider divider--half" role="separator" aria-orientation="horizontal" data-name="divider-half" data-node-id="7:105">
+        <div class="divider-line" data-node-id="7:104"></div>
+      </div>
+      
+      <div class="list-item">
+        <div class="list-item-avatar" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);"></div>
+        <div class="list-item-content">
+          <div class="list-item-title">Carol Williams</div>
+          <div class="list-item-subtitle">carol@example.com</div>
+        </div>
+      </div>
+    </div>
+
+    <h2>3. Mixed Usage (Settings Menu)</h2>
+    <p style="color: #666; margin-bottom: 20px;">Combine full e half dividers para hierarquia visual</p>
+    <div style="max-width: 376px;">
+      <div class="section-header">Account Settings</div>
+      
+      <div class="divider divider--full" role="separator" aria-orientation="horizontal" data-name="divider-full" data-node-id="10:232">
+        <div class="divider-line" data-node-id="10:234"></div>
+      </div>
+      
+      <div class="settings-item">
+        <div class="settings-item-title">Profile</div>
+        <div class="settings-item-description">Update your personal information and photo</div>
+      </div>
+      
+      <div class="divider divider--half" role="separator" aria-orientation="horizontal" data-name="divider-half" data-node-id="7:105">
+        <div class="divider-line" data-node-id="7:104"></div>
+      </div>
+      
+      <div class="settings-item">
+        <div class="settings-item-title">Privacy</div>
+        <div class="settings-item-description">Control who can see your information</div>
+      </div>
+      
+      <div class="divider divider--half" role="separator" aria-orientation="horizontal" data-name="divider-half" data-node-id="7:105">
+        <div class="divider-line" data-node-id="7:104"></div>
+      </div>
+      
+      <div class="settings-item">
+        <div class="settings-item-title">Notifications</div>
+        <div class="settings-item-description">Manage your notification preferences</div>
+      </div>
+      
+      <div class="divider divider--full" role="separator" aria-orientation="horizontal" data-name="divider-full" data-node-id="10:232">
+        <div class="divider-line" data-node-id="10:234"></div>
+      </div>
+      
+      <div class="section-header">Support</div>
+      
+      <div class="divider divider--full" role="separator" aria-orientation="horizontal" data-name="divider-full" data-node-id="10:232">
+        <div class="divider-line" data-node-id="10:234"></div>
+      </div>
+      
+      <div class="settings-item">
+        <div class="settings-item-title">Help Center</div>
+        <div class="settings-item-description">Find answers to common questions</div>
+      </div>
+      
+      <div class="divider divider--half" role="separator" aria-orientation="horizontal" data-name="divider-half" data-node-id="7:105">
+        <div class="divider-line" data-node-id="7:104"></div>
+      </div>
+      
+      <div class="settings-item">
+        <div class="settings-item-title">Contact Us</div>
+        <div class="settings-item-description">Get in touch with our support team</div>
+      </div>
+    </div>
+
+    <div class="info-box">
+      <strong>🎯 Component Information:</strong>
+      <ul>
+        <li><strong>Name:</strong> Divider Component</li>
+        <li><strong>Variants:</strong> Full (largura completa) e Half (com offset de 57px)</li>
+        <li><strong>Height:</strong> 1px</li>
+        <li><strong>Color:</strong> #E2E2E2 (black-10 do Uber Design System)</li>
+        <li><strong>Max Width:</strong> 376px (responsivo)</li>
+        <li><strong>Accessibility:</strong> role="separator", aria-orientation="horizontal"</li>
+        <li><strong>Figma Node IDs:</strong> 10:232 (full), 7:105 (half)</li>
+      </ul>
+      
+      <strong>📋 When to Use:</strong>
+      <ul>
+        <li><strong>Full Divider:</strong> Separar seções principais, entre diferentes tipos de conteúdo</li>
+        <li><strong>Half Divider:</strong> Entre itens de lista com ícones/avatars à esquerda</li>
+      </ul>
+    </div>
+  </div>
+</body>
+</html>
+

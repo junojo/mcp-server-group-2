@@ -1,0 +1,268 @@
+/**
+ * MessageCard Component Styles
+ * Uber Base Gallery - Message Card
+ */
+
+.message-card {
+  background: #050c4d; /* DEPRECATED_Primitives/cobalt700 */
+  border-radius: 12px;
+  width: 375px;
+  box-sizing: border-box;
+  overflow: hidden;
+  position: relative;
+  transition: opacity 0.2s ease;
+}
+
+.message-card--disabled {
+  opacity: 0.6;
+  pointer-events: none;
+}
+
+/* Container */
+.message-card__container {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  width: 100%;
+  position: relative;
+}
+
+/* Artwork Section */
+.message-card__artwork {
+  width: 100%;
+  height: 132px;
+  overflow: hidden;
+  position: relative;
+  flex-shrink: 0;
+}
+
+.message-card__artwork-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Content Container */
+.message-card__content {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 16px;
+  width: 100%;
+  position: relative;
+  flex-shrink: 0;
+}
+
+/* Heading */
+.message-card__heading-container {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  width: 100%;
+  position: relative;
+  flex-shrink: 0;
+}
+
+.message-card__heading {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; /* fallback for Uber Move */
+  font-weight: 700; /* Bold */
+  font-size: 20px; /* Heading/X Small */
+  line-height: 28px;
+  letter-spacing: 0.25px;
+  color: #ffffff; /* Primitives/White */
+  margin: 0;
+  width: 100%;
+  white-space: pre-wrap;
+  word-wrap: break-word;
+  font-style: normal;
+}
+
+/* Paragraph */
+.message-card__paragraph-container {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  width: 100%;
+  position: relative;
+  flex-shrink: 0;
+}
+
+.message-card__paragraph {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; /* fallback for Uber Move Text */
+  font-weight: 400; /* Regular */
+  font-size: 14px; /* Paragraph / Small */
+  line-height: 20px;
+  color: #ffffff; /* Primitives/White */
+  margin: 0;
+  width: 100%;
+  white-space: pre-wrap;
+  word-wrap: break-word;
+  font-style: normal;
+}
+
+/* Spacers */
+.message-card__spacer {
+  width: 100%;
+  flex-shrink: 0;
+}
+
+.message-card__spacer--4 {
+  height: 4px;
+}
+
+/* Button Wrapper */
+.message-card__button-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  width: 100%;
+  position: relative;
+  flex-shrink: 0;
+}
+
+/* Tertiary Button */
+.message-card__button {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  padding: 10px 8px 10px 0;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  position: relative;
+  flex-shrink: 0;
+  transition: opacity 0.2s ease;
+  outline: none;
+}
+
+.message-card__button:hover {
+  opacity: 0.9;
+}
+
+.message-card__button:active {
+  opacity: 0.8;
+}
+
+.message-card__button:focus {
+  outline: 2px solid #ffffff;
+  outline-offset: 2px;
+}
+
+.message-card__button:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.message-card__button-content {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  flex-shrink: 0;
+}
+
+.message-card__button-label {
+  display: flex;
+  flex-direction: column;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; /* fallback for Uber Move Text */
+  font-weight: 500; /* Medium */
+  font-size: 14px; /* Label / Small */
+  line-height: 16px;
+  text-align: center;
+  color: #ffffff; /* Primitives/White */
+  white-space: nowrap;
+  justify-content: center;
+  position: relative;
+  flex-shrink: 0;
+  font-style: normal;
+}
+
+/* Dismiss Button */
+.message-card__dismiss {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  align-items: flex-end;
+  padding: 6px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  outline: none;
+  transition: opacity 0.2s ease;
+  z-index: 10;
+}
+
+.message-card__dismiss:hover {
+  opacity: 0.9;
+}
+
+.message-card__dismiss:active {
+  opacity: 0.8;
+}
+
+.message-card__dismiss:focus {
+  outline: 2px solid #ffffff;
+  outline-offset: 2px;
+}
+
+.message-card__dismiss:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.message-card__dismiss-icon {
+  background: rgba(0, 0, 0, 0.2);
+  box-sizing: border-box;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  justify-content: center;
+  padding: 10px;
+  border-radius: 36px;
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+  position: relative;
+}
+
+.message-card__dismiss-icon svg {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+  color: #ffffff;
+}
+
+/* Responsive adjustments */
+@media (max-width: 400px) {
+  .message-card {
+    max-width: 100%;
+    width: 100%;
+  }
+}
+
+/* Accessibility - Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  .message-card,
+  .message-card__button,
+  .message-card__dismiss {
+    transition: none;
+  }
+}
+
+/* Dark mode support (optional) */
+@media (prefers-color-scheme: dark) {
+  /* Message card is already dark themed, no changes needed */
+}
+

@@ -1,0 +1,149 @@
+/* LocationListItem Component Styles */
+
+.location-item {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+  background: transparent;
+}
+
+.location-item:hover:not(.location-item--disabled) {
+  background-color: rgba(0, 0, 0, 0.02);
+}
+
+.location-item:active:not(.location-item--disabled) {
+  background-color: rgba(0, 0, 0, 0.04);
+}
+
+.location-item:focus-visible {
+  outline: 2px solid #000000;
+  outline-offset: -2px;
+}
+
+.location-item--disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Container */
+.location-item__container {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 16px 18px;
+}
+
+/* Icon */
+.location-item__icon {
+  flex-shrink: 0;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.location-item__icon svg {
+  width: 100%;
+  height: 100%;
+}
+
+/* Content */
+.location-item__content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.location-item__title {
+  font-family: 'Uber Move Medium', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-size: 18px;
+  font-weight: 500;
+  line-height: normal;
+  letter-spacing: 0.18px;
+  color: #000000;
+  margin: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.location-item__subtitle {
+  font-family: 'Uber Move Text', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: normal;
+  color: #545454;
+  margin: 0;
+  text-transform: capitalize;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 293px;
+}
+
+/* Arrow */
+.location-item__arrow {
+  flex-shrink: 0;
+  width: 16px;
+  height: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.location-item__arrow svg {
+  width: 100%;
+  height: 100%;
+}
+
+/* Divider */
+.location-item__divider {
+  height: 1px;
+  background-color: #E2E2E2;
+  width: 100%;
+}
+
+/* Responsive */
+@media (max-width: 375px) {
+  .location-item__container {
+    padding: 14px 16px;
+  }
+
+  .location-item__icon {
+    width: 28px;
+    height: 28px;
+  }
+
+  .location-item__title {
+    font-size: 17px;
+  }
+
+  .location-item__subtitle {
+    font-size: 13px;
+  }
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+  .location-item__divider {
+    background-color: #000000;
+    height: 2px;
+  }
+
+  .location-item:focus-visible {
+    outline-width: 3px;
+  }
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  .location-item {
+    transition: none;
+  }
+}
+

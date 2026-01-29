@@ -1,0 +1,293 @@
+/* CodeInput Component Styles */
+/* Based on Uber Design System - PIN Code Input */
+
+.code-input {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* Label */
+.code-input-label {
+  display: flex;
+  gap: 16px;
+  align-items: flex-end;
+  width: 100%;
+}
+
+.code-input-label-text {
+  font-family: 'Uber Move Text', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-weight: 500;
+  font-size: 14px;
+  line-height: 16px;
+  color: #000000;
+  flex: 1;
+}
+
+/* Input Slots Container */
+.code-input-slots {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+  width: 100%;
+}
+
+/* Individual Slot */
+.code-input-slot {
+  position: relative;
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  overflow: hidden;
+  transition: all 0.15s ease-in-out;
+}
+
+/* Slot Input (Hidden but functional) */
+.code-input-slot-input {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  border: none;
+  outline: none;
+  cursor: pointer;
+  z-index: 2;
+}
+
+.code-input-slot-input:disabled {
+  cursor: not-allowed;
+}
+
+/* Slot Content */
+.code-input-slot-content {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Slot Value Display */
+.code-input-slot-value {
+  font-family: 'Uber Move Text', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-weight: 400;
+  font-size: 12px;
+  line-height: 20px;
+  text-align: center;
+  color: #5e5e5e;
+}
+
+/* Cursor Animation */
+.code-input-cursor {
+  width: 2px;
+  height: 24px;
+  background-color: #000000;
+  animation: blink 1s step-end infinite;
+}
+
+@keyframes blink {
+  0%, 50% {
+    opacity: 1;
+  }
+  51%, 100% {
+    opacity: 0;
+  }
+}
+
+/* State: Enabled (Default - Empty) */
+.code-input-slot--enabled {
+  background-color: #e8e8e8;
+  border: none;
+}
+
+.code-input-slot--enabled:hover {
+  background-color: #d8d8d8;
+}
+
+/* State: Filled (Enabled with value) */
+.code-input-slot--filled {
+  background-color: #e8e8e8;
+  border: none;
+}
+
+.code-input-slot--filled .code-input-slot-value {
+  color: #5e5e5e;
+}
+
+/* State: Active (Focused/Typing) */
+.code-input-slot--active {
+  background-color: #ffffff;
+  border: 3px solid #000000;
+}
+
+.code-input-slot--active .code-input-slot-value {
+  font-weight: 400;
+  color: #5e5e5e;
+}
+
+/* State: Error */
+.code-input-slot--error {
+  background-color: #ffffff;
+  border: 3px solid #de1135;
+}
+
+.code-input-slot--error .code-input-slot-value {
+  font-weight: 500;
+  font-size: 14px;
+  line-height: 16px;
+  color: #000000;
+}
+
+/* State: Read Only */
+.code-input-slot--readonly {
+  background-color: #ffffff;
+  border: 2px solid #e8e8e8;
+  cursor: default;
+}
+
+.code-input-slot--readonly .code-input-slot-value {
+  font-weight: 500;
+  font-size: 14px;
+  line-height: 16px;
+  color: #000000;
+}
+
+.code-input-slot--readonly .code-input-slot-input {
+  cursor: default;
+}
+
+/* State: Pressed */
+.code-input-slot--pressed {
+  background-color: #e8e8e8;
+  border: none;
+  box-shadow: inset 0 0 0 999px rgba(0, 0, 0, 0.08);
+}
+
+/* Hint */
+.code-input-hint {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+  width: 100%;
+}
+
+.code-input-hint-icon {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+  color: #de1135;
+}
+
+.code-input-hint-text {
+  font-family: 'Uber Move Text', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-weight: 400;
+  font-size: 14px;
+  line-height: 20px;
+  color: #5e5e5e;
+  flex: 1;
+}
+
+.code-input-hint--error .code-input-hint-text {
+  color: #de1135;
+}
+
+/* Accessibility - Focus visible */
+.code-input-slot-input:focus-visible ~ .code-input-slot-content {
+  outline: 2px solid #000000;
+  outline-offset: 2px;
+  border-radius: 8px;
+}
+
+/* Responsive adjustments */
+@media (max-width: 480px) {
+  .code-input-slots {
+    gap: 3px;
+  }
+  
+  .code-input-slot {
+    width: 32px;
+    height: 32px;
+  }
+  
+  .code-input-cursor {
+    height: 20px;
+  }
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+  .code-input-slot--enabled {
+    border: 2px solid #000000;
+  }
+  
+  .code-input-slot--active {
+    border-width: 4px;
+  }
+  
+  .code-input-slot--error {
+    border-width: 4px;
+  }
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  .code-input-slot {
+    transition: none;
+  }
+  
+  .code-input-cursor {
+    animation: none;
+    opacity: 1;
+  }
+}
+
+/* Dark mode support (optional) */
+@media (prefers-color-scheme: dark) {
+  .code-input-label-text {
+    color: #ffffff;
+  }
+  
+  .code-input-slot--enabled {
+    background-color: #2e2e2e;
+  }
+  
+  .code-input-slot--filled {
+    background-color: #2e2e2e;
+  }
+  
+  .code-input-slot--active {
+    background-color: #1a1a1a;
+    border-color: #ffffff;
+  }
+  
+  .code-input-slot--readonly {
+    background-color: #1a1a1a;
+    border-color: #2e2e2e;
+  }
+  
+  .code-input-cursor {
+    background-color: #ffffff;
+  }
+  
+  .code-input-slot-value {
+    color: #b0b0b0;
+  }
+  
+  .code-input-slot--readonly .code-input-slot-value {
+    color: #ffffff;
+  }
+  
+  .code-input-hint-text {
+    color: #b0b0b0;
+  }
+}
+

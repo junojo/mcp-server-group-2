@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Uber - Choose a trip</title>
+  
+  <!-- Babel Standalone -->
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+  
+  <!-- React and ReactDOM -->
+  <script crossorigin src="https://unpkg.com/react@18/umd/react.development.js"></script>
+  <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+  
+  <!-- Component Styles -->
+  <link rel="stylesheet" href="src/components/Button.css">
+  <link rel="stylesheet" href="src/components/Divider.css">
+  <link rel="stylesheet" href="src/components/RideOption.css">
+  
+  <style>
+    /* Global Styles */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+      background: #ffffff;
+      overflow: hidden;
+    }
+
+    /* Booking Page Styles */
+    .booking-page {
+      position: relative;
+      width: 100vw;
+      height: 100vh;
+      max-width: 376px;
+      margin: 0 auto;
+      background: #ffffff;
+      overflow: hidden;
+    }
+
+    /* Map Section */
+    .booking-map {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 287px;
+      background: #D4E4DB;
+      overflow: hidden;
+    }
+
+    .booking-map__image {
+      width: 100%;
+      height: 283.65%;
+      object-fit: cover;
+      position: absolute;
+      top: -36.59%;
+      left: 0;
+    }
+
+    /* Back Button */
+    .booking-back {
+      position: absolute;
+      top: 36px;
+      left: 15px;
+      z-index: 100;
+    }
+
+    .booking-back__button {
+      width: 47px;
+      height: 47px;
+      background: #ffffff;
+      border: none;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+      transition: all 0.2s ease;
+    }
+
+    .booking-back__button:hover {
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+      transform: scale(1.05);
+    }
+
+    .booking-back__button:focus-visible {
+      outline: 2px solid #000000;
+      outline-offset: 2px;
+    }
+
+    .booking-back__icon {
+      width: 24px;
+      height: 24px;
+      transform: rotate(180deg);
+    }
+
+    /* Address Breadcrumb */
+    .booking-breadcrumb {
+      position: absolute;
+      top: 36px;
+      left: 74px;
+      z-index: 100;
+      background: #ffffff;
+      padding: 8px 16px;
+      border-radius: 24px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .booking-breadcrumb__text {
+      font-family: 'Uber Move Medium', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      font-size: 14px;
+      font-weight: 500;
+      color: #000000;
+    }
+
+    .booking-breadcrumb__arrow {
+      width: 16px;
+      height: 16px;
+    }
+
+    /* Bottom Sheet */
+    .booking-sheet {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      background: #ffffff;
+      border-radius: 24px 24px 0 0;
+      box-shadow: 0 -4px 24px rgba(0, 0, 0, 0.1);
+      padding-bottom: env(safe-area-inset-bottom);
+    }
+
+    /* Sheet Handle */
+    .booking-sheet__handle {
+      display: flex;
+      justify-content: center;
+      padding: 8px 0;
+    }
+
+    .booking-sheet__handle-bar {
+      width: 49px;
+      height: 4px;
+      background: #E2E2E2;
+      border-radius: 8px;
+    }
+
+    /* Sheet Header */
+    .booking-sheet__header {
+      padding: 12px 0 16px;
+      text-align: center;
+    }
+
+    .booking-sheet__title {
+      font-family: 'Uber Move Medium', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      font-size: 22px;
+      font-weight: 500;
+      color: #000000;
+      line-height: 1.2;
+    }
+
+    /* Selected Ride Highlight */
+    .booking-sheet__selected {
+      padding: 16px 15px;
+      margin: 0 0 16px 0;
+    }
+
+    /* Ride Options List */
+    .booking-sheet__options {
+      padding: 0 23px;
+    }
+
+    /* Payment Section */
+    .booking-payment {
+      padding: 16px 21px;
+      border-top: 1px solid #E2E2E2;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .booking-payment__info {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex: 1;
+    }
+
+    .booking-payment__icon {
+      width: 34px;
+      height: 16px;
+      object-fit: contain;
+    }
+
+    .booking-payment__text {
+      font-family: 'Uber Move Medium', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      font-size: 20px;
+      font-weight: 500;
+      letter-spacing: 0.2px;
+      color: #000000;
+    }
+
+    .booking-payment__arrow {
+      width: 24px;
+      height: 24px;
+      transform: rotate(270deg);
+      opacity: 0.7;
+    }
+
+    /* CTA Button */
+    .booking-cta {
+      padding: 16px 23px 32px;
+    }
+
+    .booking-cta__button {
+      width: 100%;
+      background: #000000;
+      color: #ffffff;
+      border: none;
+      border-radius: 12px;
+      padding: 16px;
+      font-family: 'Uber Move Medium', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      font-size: 22px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .booking-cta__button:hover {
+      background: #1a1a1a;
+    }
+
+    .booking-cta__button:active {
+      background: #333333;
+      transform: scale(0.98);
+    }
+
+    .booking-cta__button:focus-visible {
+      outline: 2px solid #000000;
+      outline-offset: 4px;
+    }
+
+    /* Safe Area */
+    .booking-safe-area {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 12px;
+      background: #ffffff;
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      padding-top: 4px;
+    }
+
+    .booking-safe-area__indicator {
+      width: 134px;
+      height: 5px;
+      background: #000000;
+      border-radius: 16px;
+    }
+
+    /* Responsive */
+    @media (min-width: 377px) {
+      .booking-page {
+        box-shadow: 0 0 24px rgba(0, 0, 0, 0.1);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      * {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div id="root"></div>
+
+  <script type="text/babel">
+    const { useState } = React;
+
+    // Import components
+    const Button = ({ label = 'Label', onClick, className = '' }) => {
+      return (
+        <button 
+          className={`button ${className}`}
+          onClick={onClick}
+          data-name="Button"
+          data-node-id="21149:269420"
+        >
+          <div className="button-content">
+            <span className="button-label">{label}</span>
+          </div>
+        </button>
+      );
+    };
+
+    const Divider = ({ type = 'full', className = '' }) => {
+      const nodeId = type === 'full' ? '10:232' : '7:105';
+      const lineNodeId = type === 'full' ? '10:234' : '7:104';
+      const dataName = type === 'full' ? 'divider-full' : 'divider-half';
+
+      return (
+        <div 
+          className={`divider divider--${type} ${className}`}
+          role="separator"
+          aria-orientation="horizontal"
+          data-name={dataName}
+          data-node-id={nodeId}
+        >
+          <div 
+            className="divider-line" 
+            data-node-id={lineNodeId}
+          />
+        </div>
+      );
+    };
+
+    const RideOption = ({
+      rideName = 'Uber Go',
+      price = '₹170.71',
+      originalPrice = '',
+      time = '8:46pm',
+      waitTime = '4 min away',
+      vehicleImage = '',
+      isFaster = false,
+      isSelected = false,
+      onClick,
+      disabled = false,
+      className = ''
+    }) => {
+      const handleClick = () => {
+        if (!disabled && onClick) {
+          onClick();
+        }
+      };
+
+      const handleKeyDown = (e) => {
+        if (!disabled && (e.key === 'Enter' || e.key === ' ')) {
+          e.preventDefault();
+          onClick && onClick();
+        }
+      };
+
+      return (
+        <div
+          className={`ride-option ${isSelected ? 'ride-option--selected' : ''} ${disabled ? 'ride-option--disabled' : ''} ${className}`}
+          onClick={handleClick}
+          onKeyDown={handleKeyDown}
+          role="button"
+          tabIndex={disabled ? -1 : 0}
+          aria-pressed={isSelected}
+          aria-disabled={disabled}
+          aria-label={`${rideName}, ${price}, ${waitTime}`}
+          data-name="Ride Option"
+        >
+          <div className="ride-option__container">
+            {vehicleImage && (
+              <div className="ride-option__vehicle">
+                <img
+                  src={vehicleImage}
+                  alt={rideName}
+                  className="ride-option__vehicle-image"
+                />
+              </div>
+            )}
+
+            <div className="ride-option__content">
+              <div className="ride-option__header">
+                <h3 className="ride-option__name">{rideName}</h3>
+                <div className="ride-option__price-container">
+                  {isSelected && (
+                    <div className="ride-option__diamond" aria-hidden="true" />
+                  )}
+                  <span className="ride-option__price">{price}</span>
+                </div>
+              </div>
+
+              <div className="ride-option__details">
+                <div className="ride-option__time-info">
+                  <span className="ride-option__time">{time}</span>
+                  <div className="ride-option__dot" aria-hidden="true" />
+                  <span className="ride-option__wait">{waitTime}</span>
+                </div>
+
+                {originalPrice && (
+                  <span className="ride-option__original-price">{originalPrice}</span>
+                )}
+              </div>
+
+              {isFaster && (
+                <div className="ride-option__badge">
+                  <svg
+                    width="9"
+                    height="12"
+                    viewBox="0 0 9 12"
+                    fill="none"
+                    xmlns="http://www.w3.org/2000/svg"
+                    className="ride-option__badge-icon"
+                    aria-hidden="true"
+                  >
+                    <path
+                      d="M8.798 4.538L4.935.052a.137.137 0 00-.228.053L3.087 5.39a.137.137 0 00.13.18h2.52L2.21 11.35a.137.137 0 00.229.133l4.589-5.71a.137.137 0 00-.106-.224H4.223l4.442-1.076a.137.137 0 00.133-.135z"
+                      fill="currentColor"
+                    />
+                  </svg>
+                  <span className="ride-option__badge-text">Faster</span>
+                </div>
+              )}
+            </div>
+          </div>
+        </div>
+      );
+    };
+
+    // Main App
+    function BookingApp() {
+      const [selectedRide, setSelectedRide] = useState('uber-go');
+
+      const rideOptions = [
+        {
+          id: 'uber-go',
+          rideName: 'Uber Go',
+          price: '₹170.71',
+          originalPrice: '₹188.71',
+          time: '8:46pm',
+          waitTime: '4 min away',
+          vehicleImage: 'https://www.figma.com/api/mcp/asset/07bafe7e-96cc-498c-8a90-a2e6f4c01e1f',
+          isFaster: true
+        },
+        {
+          id: 'uber-premier',
+          rideName: 'Uber Premier',
+          price: '₹223.63',
+          originalPrice: '',
+          time: '8:46pm',
+          waitTime: '5 min away',
+          vehicleImage: 'https://www.figma.com/api/mcp/asset/e582c3c5-d1f3-468d-b352-8a3fff8665ef',
+          isFaster: false
+        }
+      ];
+
+      const selectedRideData = rideOptions.find(ride => ride.id === selectedRide);
+
+      const handleRideSelect = (rideId) => {
+        setSelectedRide(rideId);
+      };
+
+      const handleConfirm = () => {
+        alert(`Confirmed ${selectedRideData.rideName} for ${selectedRideData.price}`);
+      };
+
+      const handleBack = () => {
+        window.history.back();
+      };
+
+      return (
+        <div className="booking-page">
+          {/* Map Section */}
+          <div className="booking-map">
+            <img 
+              src="https://www.figma.com/api/mcp/asset/08181352-bc31-4923-864e-355d82dbbf99"
+              alt="Map"
+              className="booking-map__image"
+            />
+          </div>
+
+          {/* Back Button */}
+          <div className="booking-back">
+            <button 
+              className="booking-back__button"
+              onClick={handleBack}
+              aria-label="Go back"
+            >
+              <svg 
+                className="booking-back__icon"
+                viewBox="0 0 24 24"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <path
+                  d="M15 6l-6 6 6 6"
+                  stroke="#000000"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+              </svg>
+            </button>
+          </div>
+
+          {/* Address Breadcrumb */}
+          <div className="booking-breadcrumb">
+            <span className="booking-breadcrumb__text">Home</span>
+            <svg 
+              className="booking-breadcrumb__arrow"
+              viewBox="0 0 16 16"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <path
+                d="M6 4l4 4-4 4"
+                stroke="#000000"
+                strokeWidth="1.5"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+            </svg>
+          </div>
+
+          {/* Bottom Sheet */}
+          <div className="booking-sheet">
+            {/* Handle */}
+            <div className="booking-sheet__handle">
+              <div className="booking-sheet__handle-bar" />
+            </div>
+
+            {/* Header */}
+            <div className="booking-sheet__header">
+              <h1 className="booking-sheet__title">Choose a trip</h1>
+            </div>
+
+            <Divider type="full" />
+
+            {/* Selected Ride Highlight */}
+            <div className="booking-sheet__selected">
+              {rideOptions.map(ride => (
+                ride.id === selectedRide && (
+                  <RideOption
+                    key={ride.id}
+                    {...ride}
+                    isSelected={true}
+                    onClick={() => handleRideSelect(ride.id)}
+                  />
+                )
+              ))}
+            </div>
+
+            {/* Other Options */}
+            <div className="booking-sheet__options">
+              {rideOptions.map(ride => (
+                ride.id !== selectedRide && (
+                  <RideOption
+                    key={ride.id}
+                    {...ride}
+                    isSelected={false}
+                    onClick={() => handleRideSelect(ride.id)}
+                  />
+                )
+              ))}
+            </div>
+
+            <Divider type="full" />
+
+            {/* Payment Section */}
+            <div className="booking-payment">
+              <div className="booking-payment__info">
+                <img 
+                  src="https://www.figma.com/api/mcp/asset/40d7af67-3d01-4201-abad-5a5b4bfcbebc"
+                  alt="Google Pay"
+                  className="booking-payment__icon"
+                />
+                <span className="booking-payment__text">user.name@okhdfcbank</span>
+              </div>
+              <svg 
+                className="booking-payment__arrow"
+                viewBox="0 0 24 24"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <path
+                  d="M9 6l6 6-6 6"
+                  stroke="#AFAFAF"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+              </svg>
+            </div>
+
+            {/* CTA Button */}
+            <div className="booking-cta">
+              <button 
+                className="booking-cta__button"
+                onClick={handleConfirm}
+              >
+                Choose {selectedRideData.rideName}
+              </button>
+            </div>
+
+            {/* Safe Area */}
+            <div className="booking-safe-area">
+              <div className="booking-safe-area__indicator" />
+            </div>
+          </div>
+        </div>
+      );
+    }
+
+    // Render
+    const root = ReactDOM.createRoot(document.getElementById('root'));
+    root.render(<BookingApp />);
+  </script>
+</body>
+</html>
+

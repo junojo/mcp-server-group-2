@@ -1,0 +1,144 @@
+---
+alwaysApply: true
+---
+
+# Guidelines - Princípios Gerais
+
+## Visão Geral
+
+Este documento estabelece os princípios fundamentais que orientam o desenvolvimento e manutenção deste projeto de biblioteca de componentes baseada no Uber Base Gallery.
+
+## Princípios Fundamentais
+
+### 1. Fidelidade ao Design System
+
+- **Sempre siga as especificações do Figma**: Cada componente deve corresponder exatamente ao design no Uber Base Gallery
+- **Use os tokens de design**: Cores, tipografia, espaçamento e outros valores devem vir do design system
+- **Mantenha a consistência visual**: Todos os componentes devem seguir a mesma linguagem visual
+- **Referencie o Node ID do Figma**: Sempre inclua `data-node-id` correspondente ao design original
+
+### 2. Acessibilidade Primeiro
+
+- **WCAG 2.1 Level AA**: Todos os componentes devem atender este padrão mínimo
+- **Semantic HTML**: Use elementos HTML semânticos apropriados
+- **ARIA quando necessário**: Adicione atributos ARIA apenas quando o HTML semântico não for suficiente
+- **Navegação por teclado**: Todos os componentes interativos devem ser totalmente navegáveis via teclado
+- **Suporte a leitores de tela**: Teste com NVDA, JAWS, VoiceOver e TalkBack
+- **Contraste de cores**: Mínimo 4.5:1 para texto normal, 3:1 para texto grande
+- **Touch targets**: Mínimo 44x44px para elementos interativos
+
+### 3. Performance
+
+- **Componentes leves**: Minimize dependências e bundle size
+- **Lazy loading**: Use para imagens e componentes pesados quando apropriado
+- **Otimização de re-renders**: Use React.memo, useMemo, useCallback quando necessário
+- **CSS otimizado**: Evite seletores complexos e use CSS modules ou styled-components eficientemente
+
+### 4. Manutenibilidade
+
+- **Código limpo e legível**: Priorize clareza sobre brevidade
+- **Documentação completa**: Cada componente deve ter documentação em `guidelines/`
+- **Props bem definidas**: Use PropTypes ou TypeScript para validação
+- **Exemplos de uso**: Inclua exemplos práticos no README e na documentação
+- **Versionamento**: Documente mudanças no CHANGELOG.md
+
+### 5. Consistência de Código
+
+- **Padrões de nomenclatura**: Siga as convenções estabelecidas (ver `naming.md`)
+- **Estrutura de arquivos**: Mantenha a organização consistente (ver `architecture.md`)
+- **Estilo de código**: Siga as regras em `coding.md`
+- **Formatação**: Use Prettier ou similar para formatação consistente
+
+### 6. Testabilidade
+
+- **Componentes testáveis**: Estruture componentes para facilitar testes
+- **Props controladas e não controladas**: Suporte ambos os modos quando apropriado
+- **Callbacks bem definidos**: Use nomes consistentes (onClick, onChange, onComplete, etc.)
+- **Estados claros**: Documente todos os estados possíveis do componente
+
+### 7. Responsividade
+
+- **Mobile-first**: Considere dispositivos móveis como prioridade
+- **Breakpoints consistentes**: Use os mesmos breakpoints em todo o projeto
+- **Touch-friendly**: Elementos interativos devem ser fáceis de usar em telas touch
+- **Layout flexível**: Componentes devem se adaptar a diferentes tamanhos de tela
+
+### 8. Compatibilidade
+
+- **Browsers modernos**: Suporte para as últimas 2 versões dos principais navegadores
+- **Fallbacks apropriados**: Forneça fallbacks para recursos não suportados
+- **Polyfills quando necessário**: Use apenas quando absolutamente necessário
+- **Progressive enhancement**: Funcionalidade básica deve funcionar sem JavaScript
+
+## Estrutura de Componentes
+
+Cada componente deve seguir esta estrutura:
+
+```
+src/components/
+  ComponentName.jsx    # Componente React
+  ComponentName.css    # Estilos do componente
+guidelines/
+  component-name.md    # Documentação completa
+```
+
+## Checklist para Novos Componentes
+
+Antes de considerar um componente completo, verifique:
+
+- [ ] Design corresponde exatamente ao Figma
+- [ ] Todos os estados implementados (default, hover, active, focus, disabled, error, etc.)
+- [ ] Acessibilidade completa (WCAG 2.1 AA)
+- [ ] Navegação por teclado funcional
+- [ ] Suporte a leitores de tela testado
+- [ ] Documentação completa em `guidelines/`
+- [ ] Exemplos de uso no README
+- [ ] Props documentadas com tipos e defaults
+- [ ] Responsivo e mobile-friendly
+- [ ] Performance otimizada
+- [ ] Testes básicos implementados (se aplicável)
+- [ ] CHANGELOG atualizado
+
+## Princípios de Design
+
+### Estados Visuais
+
+Todos os componentes interativos devem ter estados claros e distintos:
+
+- **Default**: Estado inicial do componente
+- **Hover**: Feedback visual ao passar o mouse
+- **Active/Pressed**: Estado quando pressionado
+- **Focus**: Estado quando focado via teclado
+- **Disabled**: Estado quando desabilitado
+- **Error**: Estado de erro quando aplicável
+- **Loading**: Estado de carregamento quando aplicável
+
+### Transições
+
+- **Duração padrão**: 0.2s para interações simples, 0.3s para transições mais complexas
+- **Easing**: Use `ease` ou `ease-in-out` para transições suaves
+- **Respeite prefers-reduced-motion**: Desabilite animações quando o usuário preferir movimento reduzido
+
+### Cores
+
+- **Use tokens do design system**: Nunca use cores hardcoded
+- **Contraste adequado**: Sempre verifique contraste de cores
+- **Suporte a dark mode**: Considere suporte a temas quando aplicável
+- **High contrast mode**: Componentes devem funcionar em modo de alto contraste
+
+## Versionamento
+
+- **Semantic Versioning**: Use MAJOR.MINOR.PATCH
+- **Changelog obrigatório**: Documente todas as mudanças
+- **Breaking changes**: Documente claramente e considere deprecation warnings
+
+## Recursos e Referências
+
+- [Uber Base Gallery Figma](https://www.figma.com/design/Nvkcrc7Tz7xoGp2GQ72MPY/Uber-%E2%9D%96-Base-Gallery)
+- [WCAG 2.1 Guidelines](https://www.w3.org/WAI/WCAG21/quickref/)
+- [ARIA Authoring Practices](https://www.w3.org/WAI/ARIA/apg/)
+- [React Best Practices](https://react.dev/learn)
+
+## Atualizações
+
+Este documento deve ser revisado e atualizado conforme o projeto evolui. Mantenha-o sempre alinhado com as práticas atuais do projeto.

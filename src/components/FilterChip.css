@@ -1,0 +1,138 @@
+/* FilterChip Component Styles */
+
+.filter-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 0;
+  background: #E2E2E2;
+  border: none;
+  border-radius: 16px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  height: 34px;
+  min-width: fit-content;
+}
+
+.filter-chip:hover:not(.filter-chip--disabled) {
+  background: #D0D0D0;
+}
+
+.filter-chip:active:not(.filter-chip--disabled) {
+  background: #C0C0C0;
+  transform: scale(0.98);
+}
+
+.filter-chip:focus-visible {
+  outline: 2px solid #000000;
+  outline-offset: 2px;
+}
+
+.filter-chip--active {
+  background: #000000;
+  color: #ffffff;
+}
+
+.filter-chip--active:hover:not(.filter-chip--disabled) {
+  background: #1a1a1a;
+}
+
+.filter-chip--disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Container */
+.filter-chip__container {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 13px;
+}
+
+/* Icon */
+.filter-chip__icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 16px;
+  height: 16px;
+}
+
+.filter-chip__icon svg {
+  width: 100%;
+  height: 100%;
+  color: #000000;
+}
+
+.filter-chip--active .filter-chip__icon svg {
+  color: #ffffff;
+}
+
+/* Label */
+.filter-chip__label {
+  font-family: 'Uber Move Medium', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: 0.32px;
+  color: #000000;
+  white-space: nowrap;
+}
+
+.filter-chip--active .filter-chip__label {
+  color: #ffffff;
+}
+
+/* Arrow */
+.filter-chip__arrow {
+  flex-shrink: 0;
+  width: 16px;
+  height: 16px;
+  color: #000000;
+}
+
+.filter-chip--active .filter-chip__arrow {
+  color: #ffffff;
+}
+
+/* Responsive */
+@media (max-width: 375px) {
+  .filter-chip {
+    height: 32px;
+  }
+
+  .filter-chip__container {
+    padding: 6px 12px;
+    gap: 5px;
+  }
+
+  .filter-chip__label {
+    font-size: 15px;
+  }
+
+  .filter-chip__icon,
+  .filter-chip__arrow {
+    width: 14px;
+    height: 14px;
+  }
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+  .filter-chip {
+    border: 1px solid #000000;
+  }
+
+  .filter-chip--active {
+    border-width: 2px;
+  }
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  .filter-chip {
+    transition: none;
+  }
+}
+

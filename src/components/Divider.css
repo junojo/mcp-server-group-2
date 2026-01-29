@@ -1,0 +1,40 @@
+/* Uber Base Gallery - Divider Component */
+
+.divider {
+  height: 1px;
+  position: relative;
+  width: 100%;
+  max-width: 376px;
+  box-sizing: border-box;
+}
+
+.divider-line {
+  background: #e2e2e2; /* black-10 */
+  position: absolute;
+  top: 0;
+  bottom: 0;
+}
+
+/* Divider Full - linha ocupa toda a largura */
+.divider--full .divider-line {
+  left: 0;
+  right: 0;
+}
+
+/* Divider Half - linha começa 57px da esquerda */
+.divider--half .divider-line {
+  left: 57px;
+  right: 0;
+}
+
+/* Responsividade para telas menores */
+@media (max-width: 376px) {
+  .divider {
+    max-width: 100%;
+  }
+  
+  .divider--half .divider-line {
+    left: 15%; /* Proporcionalmente menor em telas pequenas */
+  }
+}
+

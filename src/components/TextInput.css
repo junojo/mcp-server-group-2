@@ -1,0 +1,272 @@
+/* TextInput Component Styles - Uber Base Gallery */
+
+.text-input {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+/* Label */
+.text-input-label {
+  display: flex;
+  align-items: center;
+  width: 100%;
+}
+
+.text-input-label-text {
+  font-family: inherit;
+  font-weight: 500; /* Medium */
+  font-size: 14px;
+  line-height: 16px;
+  color: #000000; /* contentPrimary */
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.text-input-label-required {
+  color: #de1135; /* contentNegative */
+  margin-left: 2px;
+  font-weight: 500;
+}
+
+/* Input Container */
+.text-input-container {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  box-sizing: border-box;
+  border-radius: 8px;
+  background: #e8e8e8; /* backgroundTertiary */
+  transition: all 0.2s ease;
+  min-height: 48px;
+}
+
+/* Input Field States */
+.text-input-field--active {
+  background: #ffffff; /* backgroundPrimary */
+  border: 3px solid #000000; /* contentPrimary */
+}
+
+.text-input-field--filled {
+  background: #e8e8e8; /* backgroundTertiary */
+}
+
+.text-input-field--error {
+  background: #ffffff; /* backgroundPrimary */
+  border: 3px solid #de1135; /* contentNegative */
+}
+
+.text-input-field--readonly {
+  background: #ffffff; /* backgroundPrimary */
+  border: 2px solid #e8e8e8; /* backgroundTertiary */
+  cursor: default;
+}
+
+.text-input-field--disabled {
+  background: #f3f3f3; /* backgroundStateDisabled */
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+/* Input Element */
+.text-input-element {
+  flex: 1;
+  min-width: 0;
+  padding: 14px 16px;
+  border: none;
+  background: transparent;
+  outline: none;
+  font-family: inherit;
+  font-weight: 400; /* Regular */
+  font-size: 16px;
+  line-height: 20px;
+  color: #000000; /* contentPrimary */
+  box-sizing: border-box;
+  transition: color 0.2s ease;
+}
+
+.text-input-element::placeholder {
+  color: #a6a6a6; /* contentStateDisabled */
+  opacity: 1;
+}
+
+.text-input-element:disabled {
+  color: #a6a6a6; /* contentStateDisabled */
+  cursor: not-allowed;
+}
+
+.text-input-element:read-only {
+  cursor: default;
+  color: #000000; /* contentPrimary */
+}
+
+/* With Icons Adjustments */
+.text-input-field--with-left-icon .text-input-element {
+  padding-left: 8px;
+}
+
+.text-input-field--with-right-icon .text-input-element {
+  padding-right: 8px;
+}
+
+/* Icons */
+.text-input-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 48px;
+  height: 48px;
+  color: #5e5e5e; /* contentTertiary */
+  transition: color 0.2s ease;
+}
+
+.text-input-icon--left {
+  padding-left: 12px;
+}
+
+.text-input-icon--right {
+  padding-right: 12px;
+}
+
+.text-input-icon-content {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  line-height: 1;
+}
+
+/* Action Buttons (Clear, Password Toggle) */
+.text-input-action {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: #5e5e5e; /* contentTertiary */
+  cursor: pointer;
+  outline: none;
+  transition: color 0.2s ease, opacity 0.2s ease;
+}
+
+.text-input-action:hover {
+  color: #000000; /* contentPrimary */
+  opacity: 0.9;
+}
+
+.text-input-action:active {
+  opacity: 0.7;
+}
+
+.text-input-action:focus-visible {
+  outline: 2px solid #6200ea;
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+.text-input-action svg {
+  flex-shrink: 0;
+}
+
+/* Hint Text */
+.text-input-hint {
+  display: flex;
+  align-items: flex-start;
+  gap: 4px;
+  width: 100%;
+}
+
+.text-input-hint-icon {
+  flex-shrink: 0;
+  margin-top: 3px;
+  color: #de1135; /* contentNegative */
+}
+
+.text-input-hint-text {
+  flex: 1;
+  font-family: inherit;
+  font-weight: 400; /* Regular */
+  font-size: 14px;
+  line-height: 20px;
+  color: #5e5e5e; /* contentTertiary */
+  transition: color 0.2s ease;
+}
+
+.text-input-hint-text--error {
+  color: #de1135; /* contentNegative */
+}
+
+/* Focus States for Accessibility */
+.text-input-element:focus {
+  outline: none;
+}
+
+.text-input-container:focus-within {
+  outline: none;
+}
+
+.text-input-field--active .text-input-element:focus {
+  outline: none;
+}
+
+/* Readonly State Adjustments */
+.text-input-field--readonly .text-input-element {
+  cursor: default;
+}
+
+/* Error State Text Color */
+.text-input-field--error .text-input-element {
+  color: #000000; /* contentPrimary */
+}
+
+/* Disabled State Text Color */
+.text-input-field--disabled .text-input-element {
+  color: #a6a6a6; /* contentStateDisabled */
+}
+
+.text-input-field--disabled .text-input-icon {
+  color: #a6a6a6; /* contentStateDisabled */
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .text-input-element {
+    font-size: 16px; /* Prevent zoom on iOS */
+  }
+}
+
+/* High Contrast Mode Support */
+@media (prefers-contrast: high) {
+  .text-input-field--active {
+    border-width: 3px;
+  }
+  
+  .text-input-field--error {
+    border-width: 3px;
+  }
+}
+
+/* Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  .text-input-container,
+  .text-input-label-text,
+  .text-input-element,
+  .text-input-action,
+  .text-input-hint-text {
+    transition: none;
+  }
+}
+
+/* Dark Mode Support (Optional) */
+@media (prefers-color-scheme: dark) {
+  /* You can add dark mode styles here if needed */
+}
+

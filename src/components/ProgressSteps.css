@@ -1,0 +1,199 @@
+/* Progress Steps Component */
+.progress-steps {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  width: 100%;
+  padding: 0 42px;
+}
+
+/* Individual Step */
+.progress-steps__step {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  flex: 1 0 0;
+  min-width: 0;
+}
+
+.progress-steps__step:first-child {
+  align-items: flex-start;
+}
+
+.progress-steps__step:last-child {
+  align-items: flex-end;
+}
+
+/* Step Content (Line + Indicator) */
+.progress-steps__content {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  position: relative;
+}
+
+/* Connecting Line */
+.progress-steps__line {
+  flex: 1 0 0;
+  height: 2px;
+  min-width: 0;
+}
+
+.progress-steps__line--active {
+  background-color: #000000;
+}
+
+.progress-steps__line--inactive {
+  background-color: #e8e8e8;
+}
+
+/* Step Indicator (Circle) */
+.progress-steps__indicator {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  position: relative;
+  overflow: hidden;
+}
+
+.progress-steps__indicator--completed {
+  background-color: #000000;
+}
+
+.progress-steps__indicator--current {
+  background-color: #000000;
+}
+
+.progress-steps__indicator--upcoming {
+  background-color: #f3f3f3;
+}
+
+/* Step Number */
+.progress-steps__number {
+  font-family: 'Uber Move Text', sans-serif;
+  font-weight: 500;
+  font-size: 16px;
+  line-height: 20px;
+  text-align: center;
+  color: #ffffff;
+}
+
+.progress-steps__indicator--upcoming .progress-steps__number {
+  color: #a6a6a6;
+}
+
+/* Checkmark Icon */
+.progress-steps__checkmark {
+  width: 16px;
+  height: 16px;
+  color: #ffffff;
+}
+
+/* Label Container */
+.progress-steps__label-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 36px;
+  flex-shrink: 0;
+}
+
+.progress-steps__label-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 120px;
+  height: 32px;
+  min-height: 32px;
+}
+
+.progress-steps__label {
+  font-family: 'Uber Move Text', sans-serif;
+  font-weight: 500;
+  font-size: 14px;
+  line-height: 16px;
+  text-align: center;
+  color: #000000;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  width: 100%;
+  margin: 0;
+}
+
+.progress-steps__label--inactive {
+  color: #5e5e5e;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .progress-steps {
+    padding: 0 16px;
+  }
+
+  .progress-steps__label-wrapper {
+    width: 80px;
+  }
+
+  .progress-steps__label {
+    font-size: 12px;
+    line-height: 14px;
+  }
+
+  .progress-steps__indicator {
+    width: 32px;
+    height: 32px;
+  }
+
+  .progress-steps__number {
+    font-size: 14px;
+    line-height: 18px;
+  }
+
+  .progress-steps__checkmark {
+    width: 14px;
+    height: 14px;
+  }
+}
+
+@media (max-width: 480px) {
+  .progress-steps {
+    padding: 0 8px;
+  }
+
+  .progress-steps__label-wrapper {
+    width: 60px;
+  }
+
+  .progress-steps__label {
+    font-size: 11px;
+    line-height: 13px;
+  }
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+  .progress-steps * {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* High Contrast Mode Support */
+@media (prefers-contrast: high) {
+  .progress-steps__indicator--completed,
+  .progress-steps__indicator--current {
+    border: 2px solid currentColor;
+  }
+
+  .progress-steps__line--active {
+    height: 3px;
+  }
+}
+

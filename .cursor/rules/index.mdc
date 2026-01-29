@@ -1,0 +1,135 @@
+---
+alwaysApply: true
+---
+
+
+# Index - Estrutura e Integração das Rules
+
+## Visão Geral
+
+Este arquivo organiza e define como as diferentes Rules devem ser aplicadas e documentadas em todo o projeto. O objetivo é centralizar, evitar repetição e garantir que todas as regras sejam consistentes e complementares.
+
+---
+
+## Estrutura Recomendada para as Rules
+
+### 1. **Separação por Tema**
+
+Divida as regras em arquivos independentes, cada um tratando de um tema específico, por exemplo:
+
+- `coding.mdc` — Padrões de escrita de código (JavaScript/React/CSS)
+- `naming.md` — Convenções de nomenclatura
+- `ui.md` — Tokens do Design System, cores, espaçamentos e tipografia
+- `seo.md` — Boas práticas de semântica e SEO
+- `guidelines.mdc` — Princípios gerais, checklist e critérios de qualidade
+
+### 2. **Centralização dos Princípios Fundamentais**
+
+No arquivo `guidelines.mdc`, concentre as diretrizes base (fidelidade ao design system, acessibilidade, performance, versionamento, etc). Utilize este arquivo como referência-mestra nos demais, evitando repetir conteúdos básicos.
+
+### 3. **Referências Cruzadas**
+
+Sempre que uma regra depender de outra (por exemplo, regras de nomenclatura em exemplos de código), faça referência explícita ao respectivo arquivo:
+- Exemplo: "Siga as convenções de `naming.md` ao criar nomes de componentes como descrito em `coding.mdc`."
+
+### 4. **Evitar Repetição**
+
+- Mantenha exemplos práticos centralizados (apenas um local para exemplos de código padrão).
+- Regras detalhadas devem estar em seu arquivo temático e serem mencionadas/resumidas apenas em outros locais quando necessário.
+
+### 5. **Configuração para Aplicação Automática**
+
+- Use o campo `alwaysApply: true` no frontmatter dos arquivos principais para garantir que suas regras se apliquem globalmente.
+- Para regras específicas de contexto/página, utilize diretivas de escopo (`onlyApplyTo:`, se aplicável).
+
+### 6. **Modelo de Organização dos Arquivos**
+
+```
+/rules/
+  coding.mdc        # Padrões de código JS/React/CSS
+  naming.md         # Regras de nomenclatura
+  ui.md             # Tokens e diretrizes visuais
+  seo.md            # Regras de SEO e semântica HTML
+  guidelines.mdc    # Princípios gerais e checklist principal
+  index.mdc         # Este arquivo de integração e navegação
+```
+
+---
+
+## Sugestão de Documentação
+
+- Inclua sempre uma seção inicial "Visão Geral" contextualizando o arquivo.
+- Use listas e exemplos rápidos com "✅ BOM" e "❌ EVITAR".
+- Em arquivos de exemplos ou comandos, destaque *onde buscar detalhes*: 
+  - “Para regras de nomenclatura, veja `naming.md`"
+- Documente casos especiais ou exceções apenas no arquivo temático correspondente.
+
+---
+
+## Integração das Rules
+
+- Adote um checklist de revisão no `guidelines.mdc` para garantir conformidade com todas as regras do index.
+- Crie sinopses ou quadros-resumo neste `index.mdc` encaminhando para detalhes nos outros arquivos.
+- Foque em evitar ambiguidade e garantir que cada aspecto do desenvolvimento tenha uma fonte clara de verdade.
+
+---
+
+## Exemplo Resumido
+
+> Para implementar um novo componente React:
+> - Confirme nomenclatura em `naming.md`
+> - Siga padrão de código em `coding.mdc`
+> - Use tokens de cor, tipografia e espaçamento definidos em `ui.md`
+> - Aplique guidelines acessibilidade de `guidelines.mdc`
+> - Garanta semântica HTML e SEO conforme `seo.md`
+
+---
+
+## Futuras Melhorias
+
+- Automatizar checagens de regras com linting customizado.
+- Consolidar exemplos duplicados em um só local fonte.
+- Usar links internos sempre que possível para facilitar navegação.
+
+---
+
+
+
+## Índice de Documentação dos Componentes
+
+Abaixo estão listados todos os arquivos de documentação de cada componente disponíveis em `/guidelines`. Utilize este índice para rápida navegação e referência.
+
+> **Observação:** Para padrões gerais e checklists, veja o arquivo principal: [`guidelines.mdc`](/guidelines.mdc)
+
+---
+
+### Componentes Disponíveis
+
+- [`button.md`](/guidelines/button.md) — Documentação completa do componente Button
+- [`text-input.md`](/guidelines/text-input.md) — Documentação do componente TextInput
+- [`card.md`](/guidelines/card.md) — Documentação do componente Card
+- [`modal.md`](/guidelines/modal.md) — Documentação do componente Modal
+- [`checkbox.md`](/guidelines/checkbox.md) — Documentação do componente Checkbox
+- [`radio.md`](/guidelines/radio.md) — Documentação do componente Radio
+- [`switch.md`](/guidelines/switch.md) — Documentação do componente Switch
+- [`tooltip.md`](/guidelines/tooltip.md) — Documentação do componente Tooltip
+- [`select.md`](/guidelines/select.md) — Documentação do componente Select
+- [`avatar.md`](/guidelines/avatar.md) — Documentação do componente Avatar
+- [`badge.md`](/guidelines/badge.md) — Documentação do componente Badge
+- [`dropdown.md`](/guidelines/dropdown.md) — Documentação do componente Dropdown
+- [`progress-bar.md`](/guidelines/progress-bar.md) — Documentação do componente ProgressBar
+- [`spinner.md`](/guidelines/spinner.md) — Documentação do componente Spinner
+- [`tabs.md`](/guidelines/tabs.md) — Documentação do componente Tabs
+- [`pagination.md`](/guidelines/pagination.md) — Documentação do componente Pagination
+
+---
+
+> Para detalhes sobre tokens, padrões de código ou nomenclatura, consulte os respectivos arquivos em `/rules/`:
+> - [`coding.mdc`](./coding.mdc)
+> - [`naming.md`](./naming.md)
+> - [`ui.md`](./ui.md)
+> - [`seo.md`](./seo.md)
+
+---
+
+

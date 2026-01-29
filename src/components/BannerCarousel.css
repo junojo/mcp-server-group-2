@@ -1,0 +1,294 @@
+/**
+ * BannerCarousel Component Styles
+ * Based on Uber Base Gallery Design System
+ * Design: https://www.figma.com/design/CG2OnTkpNtealCaLlfaktc/Uber-UI-Design--Community-?node-id=10-639
+ */
+
+/* Container */
+.banner-carousel {
+  position: relative;
+  width: 100%;
+  max-width: 344px;
+  height: 134px;
+  overflow: hidden;
+}
+
+/* Slide */
+.banner-carousel__slide {
+  width: 100%;
+  height: 100%;
+}
+
+/* Banner */
+.banner-carousel__banner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 16px;
+  overflow: hidden;
+  background: #927023;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* Background */
+.banner-carousel__background {
+  position: absolute;
+  inset: 0;
+  border-radius: 16px;
+}
+
+/* Decorative circle */
+.banner-carousel__decoration {
+  position: absolute;
+  right: -10px;
+  top: -4px;
+  bottom: -8px;
+  width: 35%;
+  border-radius: 16px;
+  opacity: 0.8;
+}
+
+/* Image container */
+.banner-carousel__image-container {
+  position: absolute;
+  right: -26%;
+  top: 5%;
+  bottom: 5%;
+  width: 61%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Image */
+.banner-carousel__image {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transform: scaleY(-1) rotate(180deg);
+  pointer-events: none;
+}
+
+/* Content */
+.banner-carousel__content {
+  position: absolute;
+  left: 6.4%;
+  right: 43.31%;
+  top: 15.67%;
+  bottom: 23.88%;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  z-index: 1;
+}
+
+/* Text container */
+.banner-carousel__text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0;
+}
+
+/* Title */
+.banner-carousel__title {
+  font-family: 'Uber Move', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 1.2;
+  color: #ffffff;
+  margin: 0;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+/* Action button */
+.banner-carousel__action {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  background: transparent;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  color: #ffffff;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.banner-carousel__action:hover {
+  opacity: 0.9;
+  transform: translateX(2px);
+}
+
+.banner-carousel__action:active {
+  opacity: 0.8;
+  transform: translateX(4px);
+}
+
+.banner-carousel__action:focus {
+  outline: 2px solid rgba(255, 255, 255, 0.5);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* Action text */
+.banner-carousel__action-text {
+  font-family: 'Uber Move Text', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 1;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+/* Arrow icon */
+.banner-carousel__arrow {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+  color: currentColor;
+}
+
+/* Pagination dots */
+.banner-carousel__dots {
+  position: absolute;
+  bottom: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7.8px;
+  z-index: 2;
+}
+
+/* Individual dot */
+.banner-carousel__dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.5);
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  position: relative;
+}
+
+.banner-carousel__dot:hover {
+  background: rgba(255, 255, 255, 0.7);
+  transform: scale(1.1);
+}
+
+.banner-carousel__dot:focus {
+  outline: 2px solid rgba(255, 255, 255, 0.8);
+  outline-offset: 2px;
+}
+
+/* Active dot */
+.banner-carousel__dot--active {
+  width: 9px;
+  height: 9px;
+  background: rgba(255, 255, 255, 1);
+  transform: scale(1);
+}
+
+.banner-carousel__dot--active:hover {
+  background: rgba(255, 255, 255, 1);
+  transform: scale(1.05);
+}
+
+/* Dot sizes (decreasing sizes for visual effect) */
+.banner-carousel__dot:nth-child(1) {
+  width: 9px;
+  height: 9px;
+}
+
+.banner-carousel__dot:nth-child(2) {
+  width: 9px;
+  height: 9px;
+}
+
+.banner-carousel__dot:nth-child(3) {
+  width: 8px;
+  height: 8px;
+}
+
+.banner-carousel__dot:nth-child(4) {
+  width: 7px;
+  height: 7px;
+}
+
+.banner-carousel__dot:nth-child(5) {
+  width: 4px;
+  height: 4px;
+}
+
+/* Active state overrides size */
+.banner-carousel__dot--active {
+  width: 9px !important;
+  height: 9px !important;
+}
+
+/* Screen reader only */
+.banner-carousel__sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .banner-carousel {
+    max-width: 100%;
+    height: auto;
+    aspect-ratio: 344 / 134;
+  }
+
+  .banner-carousel__title {
+    font-size: 18px;
+  }
+
+  .banner-carousel__action-text {
+    font-size: 16px;
+  }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .banner-carousel__action,
+  .banner-carousel__dot {
+    transition-duration: 0.01ms !important;
+  }
+
+  .banner-carousel__action:hover,
+  .banner-carousel__action:active {
+    transform: none;
+  }
+}
+
+/* High contrast mode */
+@media (prefers-contrast: high) {
+  .banner-carousel__banner {
+    border: 2px solid currentColor;
+  }
+
+  .banner-carousel__dot {
+    border: 1px solid rgba(255, 255, 255, 0.8);
+  }
+
+  .banner-carousel__dot--active {
+    border: 2px solid rgba(255, 255, 255, 1);
+  }
+
+  .banner-carousel__action:focus {
+    outline: 3px solid rgba(255, 255, 255, 1);
+  }
+}
+

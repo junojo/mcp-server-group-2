@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Progress Steps Component - Demo</title>
+  <script crossorigin src="https://unpkg.com/react@18/umd/react.development.js"></script>
+  <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+  <link rel="stylesheet" href="src/components/ProgressSteps.css">
+  <link rel="stylesheet" href="src/components/Button.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Uber Move Text', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: #f6f6f6;
+      padding: 40px 20px;
+      line-height: 1.5;
+    }
+
+    .demo-container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .demo-header {
+      text-align: center;
+      margin-bottom: 48px;
+    }
+
+    .demo-header h1 {
+      font-size: 36px;
+      font-weight: 500;
+      color: #000000;
+      margin-bottom: 12px;
+    }
+
+    .demo-header p {
+      font-size: 16px;
+      color: #5e5e5e;
+    }
+
+    .demo-section {
+      background: #ffffff;
+      border-radius: 8px;
+      padding: 32px;
+      margin-bottom: 24px;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+    }
+
+    .demo-section h2 {
+      font-size: 24px;
+      font-weight: 500;
+      color: #000000;
+      margin-bottom: 8px;
+    }
+
+    .demo-section p {
+      font-size: 14px;
+      color: #5e5e5e;
+      margin-bottom: 24px;
+    }
+
+    .demo-example {
+      margin-bottom: 32px;
+      padding: 24px;
+      background: #f6f6f6;
+      border-radius: 4px;
+    }
+
+    .demo-example:last-child {
+      margin-bottom: 0;
+    }
+
+    .demo-controls {
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+      margin-top: 24px;
+      flex-wrap: wrap;
+    }
+
+    .demo-info {
+      text-align: center;
+      margin-top: 16px;
+      font-size: 14px;
+      color: #5e5e5e;
+    }
+
+    .demo-code {
+      margin-top: 16px;
+      padding: 16px;
+      background: #000000;
+      color: #00ff00;
+      border-radius: 4px;
+      font-family: 'Monaco', 'Menlo', monospace;
+      font-size: 13px;
+      overflow-x: auto;
+      white-space: pre;
+    }
+
+    @media (max-width: 768px) {
+      body {
+        padding: 20px 12px;
+      }
+
+      .demo-section {
+        padding: 20px;
+      }
+
+      .demo-header h1 {
+        font-size: 28px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="demo-container">
+    <div class="demo-header">
+      <h1>Progress Steps Component</h1>
+      <p>A horizontal stepper component for multi-step processes</p>
+    </div>
+
+    <div id="root"></div>
+  </div>
+
+  <script type="text/babel">
+    const { useState } = React;
+
+    // Import components (inline for demo)
+    const ProgressSteps = ({ steps = [], currentStep = 0, className = '' }) => {
+      const renderStepIndicator = (step, index) => {
+        const isCompleted = index < currentStep;
+        const isCurrent = index === currentStep;
+        const isUpcoming = index > currentStep;
+
+        let indicatorClass = 'progress-steps__indicator';
+        if (isCompleted) indicatorClass += ' progress-steps__indicator--completed';
+        if (isCurrent) indicatorClass += ' progress-steps__indicator--current';
+        if (isUpcoming) indicatorClass += ' progress-steps__indicator--upcoming';
+
+        return (
+          <div 
+            key={index}
+            className="progress-steps__step"
+            data-name="ProgressSteps"
+            data-node-id="21149:278910"
+          >
+            <div className="progress-steps__content">
+              {index > 0 && (
+                <div 
+                  className={`progress-steps__line ${
+                    isCompleted || isCurrent 
+                      ? 'progress-steps__line--active' 
+                      : 'progress-steps__line--inactive'
+                  }`}
+                />
+              )}
+              <div className={indicatorClass}>
+                {isCompleted ? (
+                  <svg 
+                    className="progress-steps__checkmark" 
+                    viewBox="0 0 16 16" 
+                    fill="none"
+                    aria-hidden="true"
+                  >
+                    <path 
+                      d="M13.3333 4L6 11.3333L2.66667 8" 
+                      stroke="currentColor" 
+                      strokeWidth="2" 
+                      strokeLinecap="round" 
+                      strokeLinejoin="round"
+                    />
+                  </svg>
+                ) : (
+                  <span className="progress-steps__number" aria-label={`Step ${index + 1}`}>
+                    {index + 1}
+                  </span>
+                )}
+              </div>
+            </div>
+            <div className="progress-steps__label-container">
+              <div className="progress-steps__label-wrapper">
+                <p className={`progress-steps__label ${
+                  isUpcoming ? 'progress-steps__label--inactive' : ''
+                }`}>
+                  {step.label || `Step ${index + 1}`}
+                </p>
+              </div>
+            </div>
+          </div>
+        );
+      };
+
+      return (
+        <div 
+          className={`progress-steps ${className}`}
+          role="progressbar"
+          aria-valuenow={currentStep + 1}
+          aria-valuemin="1"
+          aria-valuemax={steps.length}
+          aria-label="Progress indicator"
+        >
+          {steps.map((step, index) => renderStepIndicator(step, index))}
+        </div>
+      );
+    };
+
+    const Button = ({ label, onClick, variant = 'primary', disabled = false, className = '' }) => {
+      return (
+        <button
+          className={`button button--${variant} ${disabled ? 'button--disabled' : ''} ${className}`}
+          onClick={onClick}
+          disabled={disabled}
+          data-name="Button"
+        >
+          {label}
+        </button>
+      );
+    };
+
+    // Demo Components
+    function InteractiveDemo() {
+      const [currentStep, setCurrentStep] = useState(1);
+      
+      const steps = [
+        { label: 'Cart' },
+        { label: 'Delivery' },
+        { label: 'Payment' },
+        { label: 'Review' },
+        { label: 'Complete' }
+      ];
+
+      const handleNext = () => {
+        if (currentStep < steps.length - 1) {
+          setCurrentStep(currentStep + 1);
+        }
+      };
+
+      const handleBack = () => {
+        if (currentStep > 0) {
+          setCurrentStep(currentStep - 1);
+        }
+      };
+
+      const handleReset = () => {
+        setCurrentStep(0);
+      };
+
+      return (
+        <div className="demo-section">
+          <h2>Interactive Demo</h2>
+          <p>Click the buttons to navigate through the steps</p>
+          
+          <div className="demo-example">
+            <ProgressSteps 
+              steps={steps}
+              currentStep={currentStep}
+            />
+            
+            <div className="demo-controls">
+              <Button 
+                label="Back"
+                variant="secondary"
+                onClick={handleBack}
+                disabled={currentStep === 0}
+              />
+              <Button 
+                label="Reset"
+                variant="secondary"
+                onClick={handleReset}
+              />
+              <Button 
+                label="Next"
+                variant="primary"
+                onClick={handleNext}
+                disabled={currentStep === steps.length - 1}
+              />
+            </div>
+            
+            <div className="demo-info">
+              Step {currentStep + 1} of {steps.length}: {steps[currentStep].label}
+            </div>
+          </div>
+        </div>
+      );
+    }
+
+    function ThreeStepsDemo() {
+      const steps = [
+        { label: 'Personal Info' },
+        { label: 'Preferences' },
+        { label: 'Confirmation' }
+      ];
+
+      return (
+        <div className="demo-section">
+          <h2>Three Steps Process</h2>
+          <p>Ideal for simple onboarding or setup flows</p>
+          
+          <div className="demo-example">
+            <h3 style={{ fontSize: '16px', marginBottom: '16px', color: '#000' }}>Completed First Step</h3>
+            <ProgressSteps steps={steps} currentStep={1} />
+          </div>
+          
+          <div className="demo-example">
+            <h3 style={{ fontSize: '16px', marginBottom: '16px', color: '#000' }}>All Steps Completed</h3>
+            <ProgressSteps steps={steps} currentStep={3} />
+          </div>
+        </div>
+      );
+    }
+
+    function VariousStepsDemo() {
+      const fourSteps = [
+        { label: 'Select' },
+        { label: 'Configure' },
+        { label: 'Review' },
+        { label: 'Done' }
+      ];
+
+      const sixSteps = [
+        { label: 'Start' },
+        { label: 'Info' },
+        { label: 'Details' },
+        { label: 'Options' },
+        { label: 'Review' },
+        { label: 'Finish' }
+      ];
+
+      return (
+        <div className="demo-section">
+          <h2>Various Step Counts</h2>
+          <p>The component adapts to different numbers of steps</p>
+          
+          <div className="demo-example">
+            <h3 style={{ fontSize: '16px', marginBottom: '16px', color: '#000' }}>Four Steps (Step 2)</h3>
+            <ProgressSteps steps={fourSteps} currentStep={1} />
+          </div>
+          
+          <div className="demo-example">
+            <h3 style={{ fontSize: '16px', marginBottom: '16px', color: '#000' }}>Six Steps (Step 3)</h3>
+            <ProgressSteps steps={sixSteps} currentStep={2} />
+          </div>
+        </div>
+      );
+    }
+
+    function StatesDemo() {
+      const steps = [
+        { label: 'Step 1' },
+        { label: 'Step 2' },
+        { label: 'Step 3' },
+        { label: 'Step 4' }
+      ];
+
+      return (
+        <div className="demo-section">
+          <h2>Different States</h2>
+          <p>Showing various progress states</p>
+          
+          <div className="demo-example">
+            <h3 style={{ fontSize: '16px', marginBottom: '16px', color: '#000' }}>Starting Point</h3>
+            <ProgressSteps steps={steps} currentStep={0} />
+          </div>
+          
+          <div className="demo-example">
+            <h3 style={{ fontSize: '16px', marginBottom: '16px', color: '#000' }}>Mid Progress</h3>
+            <ProgressSteps steps={steps} currentStep={2} />
+          </div>
+          
+          <div className="demo-example">
+            <h3 style={{ fontSize: '16px', marginBottom: '16px', color: '#000' }}>Almost Complete</h3>
+            <ProgressSteps steps={steps} currentStep={3} />
+          </div>
+        </div>
+      );
+    }
+
+    function UsageExample() {
+      return (
+        <div className="demo-section">
+          <h2>Usage Example</h2>
+          <p>Copy this code to use the component in your project</p>
+          
+          <div className="demo-code">{`import ProgressSteps from './components/ProgressSteps';
+
+function MyComponent() {
+  const [currentStep, setCurrentStep] = useState(0);
+
+  const steps = [
+    { label: 'Cart' },
+    { label: 'Delivery' },
+    { label: 'Payment' },
+    { label: 'Confirmation' }
+  ];
+
+  return (
+    <ProgressSteps 
+      steps={steps}
+      currentStep={currentStep}
+    />
+  );
+}`}</div>
+        </div>
+      );
+    }
+
+    // Main App
+    function App() {
+      return (
+        <>
+          <InteractiveDemo />
+          <ThreeStepsDemo />
+          <VariousStepsDemo />
+          <StatesDemo />
+          <UsageExample />
+        </>
+      );
+    }
+
+    // Render
+    const root = ReactDOM.createRoot(document.getElementById('root'));
+    root.render(<App />);
+  </script>
+</body>
+</html>
+

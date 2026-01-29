@@ -1,0 +1,46 @@
+/* Banner Component Styles */
+
+.banner {
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+.banner--warning {
+  /* Default warning style */
+}
+
+.banner--info {
+  /* Info style */
+}
+
+.banner--error {
+  /* Error style */
+}
+
+.banner--success {
+  /* Success style */
+}
+
+/* Accessibility */
+.banner:focus-within {
+  outline: 2px solid #6200ea;
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .banner {
+    padding: 12px;
+  }
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  .banner * {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+

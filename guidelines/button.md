@@ -2,32 +2,34 @@
 
 ## Overview
 
-A minimal button component from the Uber Base Gallery design system. This button features a black background with white text, following Uber's design language.
+A minimal button component from the Uber Base Gallery design system. This button features a light gray background with black text in a pill-shaped design, following Uber's design language.
 
 ## Figma Reference
 
 - **File**: Uber ✖ Base Gallery
-- **Node ID**: `21149:269422`
+- **Node ID**: `21149:269420`
 - **Design Date**: Current
+- **Figma URL**: https://www.figma.com/design/Nvkcrc7Tz7xoGp2GQ72MPY/Uber-%E2%9D%96-Base-Gallery?node-id=21149-269420&m=dev
 
 ## Visual Specifications
 
 ### Colors
 
-- **Background**: `#000000` (Inverse / Background / backgroundInversePrimary)
-- **Text**: `#FFFFFF` (Inverse/Content/contentInversePrimary)
+- **Background**: `rgba(0, 0, 0, 0.08)` (Background++/DEPRECATED_backgroundOverlayLight)
+- **Text**: `#000000` (Content / contentPrimary)
 
 ### Typography
 
 - **Font Family**: Uber Move Text (falls back to system fonts)
 - **Font Weight**: 500 (Medium)
-- **Font Size**: 12px
+- **Font Size**: 12px (Label/X Small)
 - **Line Height**: 16px
 - **Text Align**: Center
+- **Font Style**: Normal
 
 ### Layout
 
-- **Border Radius**: 8px
+- **Border Radius**: 28px (pill-shaped)
 - **Minimum Width**: 52px
 - **Horizontal Padding**: 8px (content area)
 - **Vertical Padding**: 6px (button)

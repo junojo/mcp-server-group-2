@@ -1,0 +1,331 @@
+/* Card Component Styles - Uber Base Gallery */
+
+.card {
+  background: #ffffff;
+  border: 2px solid #e2e2e2;
+  border-radius: 12px;
+  width: 375px;
+  box-sizing: border-box;
+  overflow: hidden;
+  position: relative;
+}
+
+.card--disabled {
+  opacity: 0.6;
+  pointer-events: none;
+}
+
+.card--loading {
+  /* Loading state specific styles if needed */
+}
+
+.card__container {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  overflow: clip;
+  border-radius: inherit;
+  width: 100%;
+}
+
+/* Media Section */
+.card__media {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  align-items: center;
+  justify-content: center;
+  overflow: clip;
+  border-top-left-radius: 12px;
+  border-top-right-radius: 12px;
+  flex-shrink: 0;
+  width: 100%;
+}
+
+.card__media-crop {
+  display: flex;
+  flex-direction: column;
+  height: 216px;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  flex-shrink: 0;
+  width: 100%;
+  overflow: hidden;
+}
+
+.card__media-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+/* Spacers */
+.card__spacer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  overflow: clip;
+  position: relative;
+  flex-shrink: 0;
+  width: 100%;
+}
+
+.card__spacer--12 {
+  height: 12px;
+}
+
+.card__spacer--16 {
+  height: 16px;
+}
+
+/* Content Frame */
+.card__content-frame {
+  display: flex;
+  align-items: flex-end;
+  position: relative;
+  flex-shrink: 0;
+  width: 100%;
+}
+
+.card__content-leading {
+  display: flex;
+  flex: 1 0 0;
+  flex-direction: column;
+  align-items: flex-start;
+  min-height: 1px;
+  min-width: 1px;
+  position: relative;
+  flex-shrink: 0;
+}
+
+.card__line-item {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding-left: 16px;
+  padding-right: 0;
+  padding-top: 0;
+  padding-bottom: 0;
+  position: relative;
+  flex-shrink: 0;
+  width: 100%;
+}
+
+/* Heading */
+.card__heading {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Uber Move', sans-serif;
+  font-weight: 700; /* Bold */
+  font-size: 24px;
+  line-height: 32px;
+  color: #000000;
+  margin: 0;
+  white-space: pre-wrap;
+  word-wrap: break-word;
+}
+
+/* Paragraph */
+.card__paragraph {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Uber Move Text', sans-serif;
+  font-weight: 400; /* Regular */
+  font-size: 16px;
+  line-height: 24px;
+  color: #000000;
+  margin: 0;
+  white-space: pre-wrap;
+  word-wrap: break-word;
+}
+
+/* Trailing Artwork */
+.card__artwork-trailing-container {
+  display: flex;
+  flex-direction: row;
+  align-items: flex-end;
+  align-self: stretch;
+  height: 100%;
+  position: relative;
+  flex-shrink: 0;
+  width: 88px;
+}
+
+.card__artwork-trailing {
+  position: absolute;
+  right: 16px;
+  top: 0;
+  width: 56px;
+  height: 56px;
+  overflow: clip;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.card__artwork-trailing-image {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* Button */
+.card__button-container {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0 16px;
+  position: relative;
+  flex-shrink: 0;
+  width: 100%;
+}
+
+.card__button {
+  background: #e8e8e8; /* backgroundTertiary */
+  border: none;
+  border-radius: 999px; /* Pill shape */
+  box-sizing: border-box;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 14px 0;
+  position: relative;
+  flex-shrink: 0;
+  min-width: 72px;
+  transition: opacity 0.2s ease, background-color 0.2s ease;
+  outline: none;
+}
+
+.card__button:hover:not(:disabled) {
+  opacity: 0.9;
+}
+
+.card__button:active:not(:disabled) {
+  opacity: 0.8;
+}
+
+.card__button:focus-visible {
+  outline: 2px solid #276ef1; /* Focus color */
+  outline-offset: 2px;
+}
+
+.card__button:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.card__button-content {
+  box-sizing: border-box;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  justify-content: center;
+  padding: 0 16px;
+  position: relative;
+  flex-shrink: 0;
+}
+
+.card__button-label {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Uber Move Text', sans-serif;
+  font-weight: 500; /* Medium */
+  font-size: 16px;
+  line-height: 20px;
+  color: #000000;
+  text-align: center;
+  white-space: nowrap;
+}
+
+/* Loading State - Skeleton Placeholders */
+.skeleton {
+  background: linear-gradient(
+    90deg,
+    #f0f0f0 0%,
+    #e0e0e0 20%,
+    #f0f0f0 40%,
+    #f0f0f0 100%
+  );
+  background-size: 200% 100%;
+  animation: loading-shimmer 1.5s ease-in-out infinite;
+  border-radius: 4px;
+}
+
+@keyframes loading-shimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+.card__media-placeholder {
+  height: 216px;
+  width: 100%;
+  border-top-left-radius: 12px;
+  border-top-right-radius: 12px;
+  flex-shrink: 0;
+}
+
+.card__heading-placeholder {
+  height: 32px;
+  width: 148px;
+  flex-shrink: 0;
+}
+
+.card__paragraph-placeholder {
+  height: 24px;
+  width: 264px;
+  flex-shrink: 0;
+}
+
+.card__artwork-trailing-placeholder {
+  position: absolute;
+  right: 16px;
+  top: 0;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+}
+
+.card__button-placeholder {
+  height: 48px;
+  width: 96px;
+  border-radius: 8px;
+  flex-shrink: 0;
+}
+
+/* Responsive adjustments */
+@media (max-width: 400px) {
+  .card {
+    width: 100%;
+    max-width: 375px;
+  }
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+  .card {
+    border-color: #000000;
+    border-width: 3px;
+  }
+
+  .card__button {
+    border: 2px solid #000000;
+  }
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  .card__button,
+  .skeleton {
+    transition: none;
+    animation: none;
+  }
+
+  .skeleton {
+    background: #e0e0e0;
+  }
+}
+

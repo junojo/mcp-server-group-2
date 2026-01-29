@@ -1,0 +1,485 @@
+---
+alwaysApply: true
+---
+# Coding - Padrões de Código
+
+## Visão Geral
+
+Este documento estabelece os padrões de escrita de código, estilo e boas práticas para o projeto.
+
+## JavaScript/React
+
+### Sintaxe e Formatação
+
+#### Componentes Funcionais (Preferido)
+
+```jsx
+// ✅ BOM: Componente funcional com arrow function
+const Button = ({ label = 'Label', onClick, className = '' }) => {
+  return (
+    <button className={`button ${className}`} onClick={onClick}>
+      {label}
+    </button>
+  );
+};
+
+export default Button;
+```
+
+#### Props com Defaults
+
+```jsx
+// ✅ BOM: Props com valores padrão
+const Component = ({ 
+  prop1 = 'default',
+  prop2 = 0,
+  prop3 = true,
+  className = ''
+}) => {
+  // ...
+};
+```
+
+#### Destructuring
+
+```jsx
+// ✅ BOM: Destructuring de props
+const Component = ({ label, onClick, disabled = false }) => {
+  // ...
+};
+
+// ❌ EVITAR: Acessar props diretamente
+const Component = (props) => {
+  return <div>{props.label}</div>;
+};
+```
+
+### Hooks
+
+#### useState
+
+```jsx
+// ✅ BOM: Inicialização direta
+const [value, setValue] = useState('');
+
+// ✅ BOM: Inicialização com função (se necessário)
+const [value, setValue] = useState(() => computeInitialValue());
+```
+
+#### useEffect
+
+```jsx
+// ✅ BOM: Dependências explícitas
+useEffect(() => {
+  // efeito
+}, [dependency1, dependency2]);
+
+// ✅ BOM: Cleanup quando necessário
+useEffect(() => {
+  const timer = setTimeout(() => {}, 1000);
+  return () => clearTimeout(timer);
+}, []);
+```
+
+#### useRef
+
+```jsx
+// ✅ BOM: Para referências de DOM
+const inputRef = useRef(null);
+
+// ✅ BOM: Para valores que não causam re-render
+const previousValueRef = useRef();
+```
+
+### Nomenclatura
+
+#### Variáveis e Funções
+
+```jsx
+// ✅ BOM: camelCase
+const userName = 'John';
+const handleClick = () => {};
+const isActive = true;
+const hasError = false;
+
+// ❌ EVITAR: snake_case ou UPPER_CASE (exceto constantes)
+const user_name = 'John';
+const HANDLE_CLICK = () => {};
+```
+
+#### Constantes
+
+```jsx
+// ✅ BOM: UPPER_SNAKE_CASE para constantes
+const MAX_LENGTH = 10;
+const DEFAULT_VALUE = 'default';
+const API_BASE_URL = 'https://api.example.com';
+```
+
+#### Componentes
+
+```jsx
+// ✅ BOM: PascalCase
+const Button = () => {};
+const TextInput = () => {};
+const UserProfile = () => {};
+```
+
+### Condicionais e Renderização
+
+#### Renderização Condicional
+
+```jsx
+// ✅ BOM: Operador ternário simples
+{isLoading ? <Spinner /> : <Content />}
+
+// ✅ BOM: && para renderização condicional
+{error && <ErrorMessage message={error} />}
+
+// ✅ BOM: Early return em funções
+const Component = ({ data }) => {
+  if (!data) return null;
+  return <div>{data}</div>;
+};
+```
+
+#### Múltiplas Condições
+
+```jsx
+// ✅ BOM: Função auxiliar para lógica complexa
+const getStateClass = (state) => {
+  if (state === 'error') return 'error';
+  if (state === 'disabled') return 'disabled';
+  return 'enabled';
+};
+```
+
+### Event Handlers
+
+#### Nomenclatura
+
+```jsx
+// ✅ BOM: handle + ação
+const handleClick = () => {};
+const handleChange = (e) => {};
+const handleSubmit = (e) => {};
+const handleBlur = () => {};
+
+// ✅ BOM: on + ação para props
+const Component = ({ onClick, onChange, onBlur }) => {
+  // ...
+};
+```
+
+#### Passagem de Handlers
+
+```jsx
+// ✅ BOM: Arrow function inline para handlers simples
+<button onClick={() => handleClick(id)}>Click</button>
+
+// ✅ BOM: Função nomeada para handlers complexos
+const handleComplexClick = (id, data) => {
+  // lógica complexa
+};
+
+<button onClick={() => handleComplexClick(id, data)}>Click</button>
+```
+
+### Props e Validação
+
+#### Props Obrigatórias vs Opcionais
+
+```jsx
+// ✅ BOM: Props opcionais com defaults
+const Component = ({ 
+  requiredProp,        // obrigatória (sem default)
+  optionalProp = '',   // opcional (com default)
+  className = ''       // sempre opcional
+}) => {
+  // ...
+};
+```
+
+#### Props de Callback
+
+```jsx
+// ✅ BOM: Nomes consistentes
+onClick      // para cliques
+onChange     // para mudanças de valor
+onFocus      // para foco
+onBlur       // para perda de foco
+onComplete   // para conclusão de ação
+onSubmit     // para submissão de formulário
+```
+
+### Performance
+
+#### Memoização
+
+```jsx
+// ✅ BOM: React.memo para componentes puros
+const Button = React.memo(({ label, onClick }) => {
+  return <button onClick={onClick}>{label}</button>;
+});
+
+// ✅ BOM: useMemo para valores computados
+const expensiveValue = useMemo(() => {
+  return computeExpensiveValue(data);
+}, [data]);
+
+// ✅ BOM: useCallback para funções passadas como props
+const handleClick = useCallback(() => {
+  // lógica
+}, [dependency]);
+```
+
+### Acessibilidade
+
+#### Atributos ARIA
+
+```jsx
+// ✅ BOM: ARIA quando necessário
+<button 
+  aria-label="Close dialog"
+  aria-pressed={isPressed}
+  role="button"
+>
+  Close
+</button>
+
+// ✅ BOM: Atributos semânticos
+<input 
+  type="text"
+  aria-required={required}
+  aria-invalid={hasError}
+  aria-describedby={errorId}
+/>
+```
+
+#### Data Attributes para Design System
+
+```jsx
+// ✅ BOM: data-name e data-node-id para rastreamento
+<button 
+  data-name="Button"
+  data-node-id="21149:269420"
+>
+  Label
+</button>
+```
+
+## CSS
+
+### Organização
+
+```css
+/* ✅ BOM: Ordem lógica */
+.component-name {
+  /* 1. Layout */
+  display: flex;
+  position: relative;
+  
+  /* 2. Box Model */
+  width: 100%;
+  padding: 16px;
+  margin: 0;
+  
+  /* 3. Visual */
+  background: #ffffff;
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  
+  /* 4. Typography */
+  font-size: 16px;
+  font-weight: 500;
+  color: #000000;
+  
+  /* 5. Misc */
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+```
+
+### Nomenclatura
+
+```css
+/* ✅ BOM: BEM-like naming */
+.component-name { }
+.component-name--variant { }
+.component-name__element { }
+.component-name__element--modifier { }
+
+/* ✅ BOM: Estados */
+.component-name:hover { }
+.component-name:active { }
+.component-name:focus { }
+.component-name:disabled { }
+```
+
+### Valores
+
+```css
+/* ✅ BOM: Valores do design system */
+.button {
+  background: rgba(0, 0, 0, 0.08); /* token do Figma */
+  color: #000000; /* contentPrimary */
+  font-size: 12px; /* Label/X Small */
+}
+
+/* ❌ EVITAR: Valores arbitrários */
+.button {
+  background: #f5f5f5; /* não vem do design system */
+}
+```
+
+### Responsividade
+
+```css
+/* ✅ BOM: Mobile-first */
+.component {
+  padding: 8px;
+}
+
+@media (min-width: 768px) {
+  .component {
+    padding: 16px;
+  }
+}
+```
+
+### Acessibilidade
+
+```css
+/* ✅ BOM: Focus states */
+.button:focus {
+  outline: 2px solid #6200ea;
+  outline-offset: 2px;
+}
+
+/* ✅ BOM: Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+```
+
+## Comentários
+
+### Quando Comentar
+
+```jsx
+// ✅ BOM: Explicar "por quê", não "o quê"
+// Usa setTimeout para garantir que o estado seja atualizado após o render
+setTimeout(() => {
+  setValue(newValue);
+}, 0);
+
+// ✅ BOM: Documentar lógica complexa
+// Calcula a posição do tooltip baseado no viewport e no elemento alvo
+const calculatePosition = (element, viewport) => {
+  // ...
+};
+
+// ❌ EVITAR: Comentários óbvios
+// Incrementa o contador
+setCount(count + 1);
+```
+
+## Tratamento de Erros
+
+### Validação de Props
+
+```jsx
+// ✅ BOM: Validação simples
+const Component = ({ value, maxLength = 100 }) => {
+  if (value.length > maxLength) {
+    console.warn(`Value exceeds maxLength of ${maxLength}`);
+  }
+  // ...
+};
+```
+
+### Estados de Erro
+
+```jsx
+// ✅ BOM: Estados de erro claros
+const [error, setError] = useState(null);
+
+const handleSubmit = async () => {
+  try {
+    // lógica
+  } catch (err) {
+    setError(err.message);
+  }
+};
+```
+
+## Testes (Se Aplicável)
+
+### Estrutura de Testes
+
+```jsx
+// ✅ BOM: Testes descritivos
+describe('Button Component', () => {
+  it('should render with default label', () => {
+    // ...
+  });
+  
+  it('should call onClick when clicked', () => {
+    // ...
+  });
+  
+  it('should be disabled when disabled prop is true', () => {
+    // ...
+  });
+});
+```
+
+## Ferramentas Recomendadas
+
+### Linting e Formatação
+
+- **ESLint**: Para linting de JavaScript/React
+- **Prettier**: Para formatação automática
+- **Stylelint**: Para linting de CSS (se necessário)
+
+### Configuração Sugerida
+
+```json
+// .eslintrc.json
+{
+  "extends": [
+    "eslint:recommended",
+    "plugin:react/recommended",
+    "plugin:react-hooks/recommended"
+  ],
+  "rules": {
+    "react/prop-types": "warn",
+    "react-hooks/rules-of-hooks": "error"
+  }
+}
+```
+
+## Checklist de Código
+
+Antes de fazer commit:
+
+- [ ] Código segue os padrões estabelecidos
+- [ ] Nomenclatura consistente
+- [ ] Sem código comentado desnecessário
+- [ ] Props documentadas
+- [ ] Acessibilidade implementada
+- [ ] Performance considerada
+- [ ] Sem console.logs de debug
+- [ ] Código formatado (Prettier)
+- [ ] Sem warnings do linter
+
+## Referências
+
+- [React Best Practices](https://react.dev/learn)
+- [Airbnb JavaScript Style Guide](https://github.com/airbnb/javascript)
+- [Google JavaScript Style Guide](https://google.github.io/styleguide/jsguide.html)
+- [CSS Guidelines](https://cssguidelin.es/)
+

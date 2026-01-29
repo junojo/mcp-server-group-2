@@ -1,0 +1,88 @@
+/**
+ * Icon Library Styles
+ * 
+ * Base styles for all icons in the library.
+ * Icons use currentColor by default for easy theming.
+ */
+
+/* Base Icon Styles */
+.icon {
+  display: inline-block;
+  vertical-align: middle;
+  flex-shrink: 0;
+  user-select: none;
+}
+
+/* Ensure crisp rendering */
+.icon svg {
+  display: block;
+}
+
+/* Icon Hover State (when used in interactive elements) */
+button:hover .icon,
+a:hover .icon {
+  opacity: 0.8;
+}
+
+button:active .icon,
+a:active .icon {
+  opacity: 0.6;
+}
+
+/* Icon Sizes */
+.icon--small {
+  width: 16px;
+  height: 16px;
+}
+
+.icon--medium {
+  width: 24px;
+  height: 24px;
+}
+
+.icon--large {
+  width: 32px;
+  height: 32px;
+}
+
+.icon--xlarge {
+  width: 48px;
+  height: 48px;
+}
+
+/* Icon Colors (utility classes) */
+.icon--primary {
+  color: #000000;
+}
+
+.icon--secondary {
+  color: #6b6b6b;
+}
+
+.icon--tertiary {
+  color: #afafaf;
+}
+
+.icon--inverse {
+  color: #ffffff;
+}
+
+/* Accessibility */
+.icon[aria-hidden="true"] {
+  pointer-events: none;
+}
+
+/* Print Styles */
+@media print {
+  .icon {
+    color: #000000;
+  }
+}
+
+/* High Contrast Mode */
+@media (prefers-contrast: high) {
+  .icon {
+    stroke-width: 2px;
+  }
+}
+
