@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Banner Component - Demo</title>
+  <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+  <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: #f5f5f5;
+      padding: 40px 20px;
+      min-height: 100vh;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    h1 {
+      font-size: 32px;
+      font-weight: 600;
+      margin-bottom: 8px;
+      color: #000;
+    }
+
+    .subtitle {
+      font-size: 16px;
+      color: #666;
+      margin-bottom: 40px;
+    }
+
+    .section {
+      margin-bottom: 48px;
+    }
+
+    .section-title {
+      font-size: 24px;
+      font-weight: 500;
+      margin-bottom: 16px;
+      color: #000;
+    }
+
+    .demo-grid {
+      display: grid;
+      gap: 24px;
+      grid-template-columns: 1fr;
+    }
+
+    .demo-item {
+      background: white;
+      border-radius: 12px;
+      padding: 24px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    }
+
+    .demo-label {
+      font-size: 14px;
+      font-weight: 500;
+      color: #666;
+      margin-bottom: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .code-block {
+      background: #282c34;
+      color: #abb2bf;
+      padding: 16px;
+      border-radius: 8px;
+      font-family: 'Courier New', monospace;
+      font-size: 14px;
+      overflow-x: auto;
+      margin-top: 12px;
+    }
+
+    @media (min-width: 768px) {
+      .demo-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>🎯 Banner Component</h1>
+    <p class="subtitle">Design baseado no Uber Base Gallery - Node ID: 22326:278844</p>
+
+    <div id="root"></div>
+  </div>
+
+  <script type="text/babel">
+    const { useState } = React;
+
+    // Banner Component
+    const Banner = ({ 
+      heading = 'Headline text',
+      paragraph = 'Paragraph text',
+      showHeading = true,
+      showParagraph = true,
+      style = 'warning',
+      layout = 'simple',
+      hierarchy = 'low',
+      showArtwork = true,
+      className = '',
+      onDismiss
+    }) => {
+      // Style configurations
+      const styles = {
+        warning: {
+          background: '#fdf2dc',
+          iconColor: '#f6bc2f',
+          textColor: '#000000'
+        },
+        info: {
+          background: '#e6f7ff',
+          iconColor: '#1890ff',
+          textColor: '#000000'
+        },
+        error: {
+          background: '#fff1f0',
+          iconColor: '#de1135',
+          textColor: '#000000'
+        },
+        success: {
+          background: '#f6ffed',
+          iconColor: '#52c41a',
+          textColor: '#000000'
+        }
+      };
+
+      const currentStyle = styles[style] || styles.warning;
+
+      // Warning icon SVG
+      const warningIcon = {
+        img: "https://www.figma.com/api/mcp/asset/b164d6a5-258d-40b9-8195-20bda43e8424"
+      };
+
+      return (
+        <div 
+          className={`banner banner--${style} ${className}`}
+          role="alert"
+          aria-live="polite"
+          data-name="Banner"
+          data-node-id="22326:278844"
+          style={{
+            background: '#ffffff',
+            display: 'flex',
+            flexDirection: 'column',
+            alignItems: 'flex-start',
+            padding: '16px',
+            width: '100%',
+            boxSizing: 'border-box'
+          }}
+        >
+          <div 
+            data-node-id="22326:279275"
+            style={{
+              background: currentStyle.background,
+              display: 'flex',
+              alignItems: 'center',
+              borderRadius: '12px',
+              width: '100%',
+              overflow: 'hidden',
+              position: 'relative',
+              boxSizing: 'border-box'
+            }}
+          >
+            {/* Icon/Artwork Frame */}
+            {showArtwork && (
+              <div 
+                data-node-id="22326:279276"
+                style={{
+                  display: 'flex',
+                  alignItems: 'flex-start',
+                  padding: '16px',
+                  position: 'relative',
+                  flexShrink: 0
+                }}
+              >
+                <div 
+                  data-node-id="22326:279277"
+                  aria-hidden="true"
+                  style={{
+                    position: 'relative',
+                    width: '36px',
+                    height: '36px',
+                    flexShrink: 0
+                  }}
+                >
+                  <div 
+                    style={{
+                      position: 'absolute',
+                      inset: 0,
+                      overflow: 'hidden'
+                    }}
+                  >
+                    <img 
+                      src={warningIcon.img} 
+                      alt=""
+                      style={{
+                        display: 'block',
+                        width: '100%',
+                        height: '100%',
+                        maxWidth: 'none',
+                        objectFit: 'contain'
+                      }}
+                    />
+                  </div>
+                </div>
+              </div>
+            )}
+
+            {/* Text Frame */}
+            <div 
+              data-node-id="22326:279278"
+              style={{
+                display: 'flex',
+                flexDirection: 'column',
+                gap: '4px',
+                alignItems: 'flex-start',
+                flex: '1 0 0',
+                minWidth: 0,
+                paddingLeft: showArtwork ? '0' : '16px',
+                paddingRight: '16px',
+                paddingTop: '16px',
+                paddingBottom: '16px',
+                position: 'relative',
+                flexShrink: 0
+              }}
+            >
+              {showHeading && (
+                <div 
+                  data-node-id="22326:279279"
+                  style={{
+                    display: 'flex',
+                    flexDirection: 'column',
+                    justifyContent: 'center',
+                    width: '100%',
+                    position: 'relative',
+                    flexShrink: 0
+                  }}
+                >
+                  <p style={{
+                    fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif',
+                    fontWeight: 500,
+                    fontSize: '16px',
+                    lineHeight: '20px',
+                    color: currentStyle.textColor,
+                    margin: 0,
+                    whiteSpace: 'pre-wrap',
+                    wordWrap: 'break-word'
+                  }}>
+                    {heading}
+                  </p>
+                </div>
+              )}
+              {showParagraph && (
+                <div 
+                  data-node-id="22326:279280"
+                  style={{
+                    display: 'flex',
+                    flexDirection: 'column',
+                    justifyContent: 'center',
+                    width: '100%',
+                    position: 'relative',
+                    flexShrink: 0
+                  }}
+                >
+                  <p style={{
+                    fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif',
+                    fontWeight: 400,
+                    fontSize: '16px',
+                    lineHeight: '24px',
+                    color: currentStyle.textColor,
+                    margin: 0,
+                    whiteSpace: 'pre-wrap',
+                    wordWrap: 'break-word'
+                  }}>
+                    {paragraph}
+                  </p>
+                </div>
+              )}
+            </div>
+
+            {/* Optional Dismiss Button */}
+            {onDismiss && (
+              <button
+                type="button"
+                onClick={onDismiss}
+                aria-label="Dismiss banner"
+                style={{
+                  position: 'absolute',
+                  top: '8px',
+                  right: '8px',
+                  background: 'transparent',
+                  border: 'none',
+                  cursor: 'pointer',
+                  padding: '8px',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  borderRadius: '4px',
+                  transition: 'background 0.2s ease',
+                  outline: 'none'
+                }}
+                onMouseEnter={(e) => e.currentTarget.style.background = 'rgba(0, 0, 0, 0.05)'}
+                onMouseLeave={(e) => e.currentTarget.style.background = 'transparent'}
+              >
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path 
+                    d="M12 4L4 12M4 4L12 12" 
+                    stroke="currentColor" 
+                    strokeWidth="2" 
+                    strokeLinecap="round" 
+                    strokeLinejoin="round"
+                  />
+                </svg>
+              </button>
+            )}
+          </div>
+        </div>
+      );
+    };
+
+    // Demo App
+    function App() {
+      const [showDismissable, setShowDismissable] = useState(true);
+
+      return (
+        <div>
+          {/* Warning Banner (Default from Figma) */}
+          <div className="section">
+            <h2 className="section-title">Banner Principal (Figma Design)</h2>
+            <div className="demo-grid">
+              <div className="demo-item">
+                <div className="demo-label">Warning Banner - Default</div>
+                <Banner 
+                  heading="Headline text"
+                  paragraph="Paragraph text"
+                  style="warning"
+                />
+              </div>
+            </div>
+          </div>
+
+          {/* All Styles */}
+          <div className="section">
+            <h2 className="section-title">Todos os Estilos</h2>
+            <div className="demo-grid">
+              <div className="demo-item">
+                <div className="demo-label">Warning</div>
+                <Banner 
+                  heading="Important Notice"
+                  paragraph="Please review your information before proceeding."
+                  style="warning"
+                />
+              </div>
+
+              <div className="demo-item">
+                <div className="demo-label">Info</div>
+                <Banner 
+                  heading="Did you know?"
+                  paragraph="You can save your favorite locations for faster booking."
+                  style="info"
+                />
+              </div>
+
+              <div className="demo-item">
+                <div className="demo-label">Error</div>
+                <Banner 
+                  heading="Payment Failed"
+                  paragraph="There was an issue processing your payment. Please try again."
+                  style="error"
+                />
+              </div>
+
+              <div className="demo-item">
+                <div className="demo-label">Success</div>
+                <Banner 
+                  heading="Trip Booked!"
+                  paragraph="Your ride has been confirmed. The driver will arrive in 5 minutes."
+                  style="success"
+                />
+              </div>
+            </div>
+          </div>
+
+          {/* Variations */}
+          <div className="section">
+            <h2 className="section-title">Variações</h2>
+            <div className="demo-grid">
+              <div className="demo-item">
+                <div className="demo-label">Apenas Título</div>
+                <Banner 
+                  heading="Check your email"
+                  showParagraph={false}
+                  style="info"
+                />
+              </div>
+
+              <div className="demo-item">
+                <div className="demo-label">Sem Ícone</div>
+                <Banner 
+                  heading="Maintenance Scheduled"
+                  paragraph="The app will be unavailable on Sunday from 2-4 AM."
+                  style="warning"
+                  showArtwork={false}
+                />
+              </div>
+
+              {showDismissable && (
+                <div className="demo-item">
+                  <div className="demo-label">Com Botão Dismiss</div>
+                  <Banner 
+                    heading="Cookie Notice"
+                    paragraph="We use cookies to improve your experience."
+                    style="info"
+                    onDismiss={() => setShowDismissable(false)}
+                  />
+                </div>
+              )}
+
+              <div className="demo-item">
+                <div className="demo-label">Texto Longo</div>
+                <Banner 
+                  heading="Terms and Conditions Updated"
+                  paragraph="We've updated our terms and conditions. Please review the changes to understand how they may affect your use of our services. Click here to read the full document."
+                  style="warning"
+                />
+              </div>
+            </div>
+          </div>
+
+          {/* Code Examples */}
+          <div className="section">
+            <h2 className="section-title">Exemplos de Código</h2>
+            <div className="demo-item">
+              <div className="demo-label">Uso Básico</div>
+              <div className="code-block">
+{`import Banner from './components/Banner';
+
+function App() {
+  return (
+    <Banner 
+      heading="Headline text"
+      paragraph="Paragraph text"
+      style="warning"
+    />
+  );
+}`}
+              </div>
+            </div>
+
+            <div className="demo-item" style={{ marginTop: '24px' }}>
+              <div className="demo-label">Com Dismiss</div>
+              <div className="code-block">
+{`import { useState } from 'react';
+import Banner from './components/Banner';
+
+function MyComponent() {
+  const [showBanner, setShowBanner] = useState(true);
+
+  if (!showBanner) return null;
+
+  return (
+    <Banner 
+      heading="Cookie Notice"
+      paragraph="We use cookies to improve your experience."
+      style="info"
+      onDismiss={() => setShowBanner(false)}
+    />
+  );
+}`}
+              </div>
+            </div>
+          </div>
+        </div>
+      );
+    }
+
+    // Render
+    ReactDOM.render(<App />, document.getElementById('root'));
+  </script>
+</body>
+</html>
